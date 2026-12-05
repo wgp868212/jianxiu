@@ -1,6 +1,8 @@
-﻿User-agent: *
+User-agent: *
 Allow: /
+# 后台只放在本地用，不要部署到线上；若已上传，请同时删掉线上文件
 Disallow: /admin.html
+Disallow: /tools/
+Disallow: /SQL/
 
 Sitemap: https://jianxiu.icu/sitemap.xml
-

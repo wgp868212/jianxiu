@@ -2,7 +2,9 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="color-scheme" content="light dark">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>后台管理 · 剑修哥</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <style>
@@ -65,6 +67,7 @@ body::before {
 }
 .login-box button:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(255,107,157,0.35); }
 .login-error { color: var(--pink-deep); font-size: 13px; margin-top: 12px; display: none; }
+.login-note { color: var(--ink-light); font-size: 12px; margin-top: 10px; line-height: 1.5; }
 
 /* 后台主体 */
 .admin-header {
@@ -200,7 +203,9 @@ body::before {
   .btn { padding: 6px 12px; font-size: 12px; }
 }
 </style>
-</head>
+<!-- Edge（Chromium 内核）兼容层：必须在其它脚本之前加载 -->
+<link rel="stylesheet" href="edge-compat.css">
+<script src="edge-compat.js"></script></head>
 <body>
 
 <!-- 登录页 -->
@@ -208,9 +213,10 @@ body::before {
   <div class="login-box">
     <h1>剑修哥 · 后台管理</h1>
     <p>请输入管理密码登录</p>
-    <input type="password" id="loginPwd" placeholder="管理密码" onkeydown="if(event.key==='Enter')doLogin()">
-    <button onclick="doLogin()">登 录</button>
+    <input type="password" id="loginPwd" placeholder="管理密码" autocomplete="current-password">
+    <button id="loginBtn">登 录</button>
     <div class="login-error" id="loginError">密码错误，请重试</div>
+    <div class="login-note" id="loginNote"></div>
   </div>
 </div>
 
@@ -219,7 +225,7 @@ body::before {
   <div class="admin-header">
     <h1>剑修哥 · 网站后台管理</h1>
     <div class="actions">
-      <a href="/" target="_blank" class="btn">查看网站</a>
+      <a href="index.html" target="_blank" class="btn">查看网站</a>
       <button class="btn" onclick="saveConfig()">保存配置</button>
       <button class="btn btn-success" onclick="exportSite()">导出完整网站包</button>
       <button class="btn" onclick="doLogout()">退出</button>
@@ -382,7 +388,7 @@ const defaultConfig = {
     { title: '夸克网盘快速下载方法（以后下载文件都用夸克）', bvid: 'BV1ZpUpB1ECi', play: '3553', like: '55', fav: '47', duration: '00:51' }
   ],
   downloadList: [
-    { name: '蓝盾下载', desc: 'Radmin LAN 远程局域网工具，点击即可下载', file: 'files/landun.zip' }
+    { name: '蓝盾下载', desc: 'Radmin LAN 远程局域网工具，点击即可下载', file: 'https://wwbby.lanzoub.com/irAlz44hl17a' }
   ]
 };
 
@@ -534,36 +540,209 @@ function switchTab(tab, el) {
   el.classList.add('active');
 }
 
-// 登录
-function doLogin() {
-  const pwd = document.getElementById('loginPwd').value;
-  const savedPwd = localStorage.getItem('adminPwd') || 'admin123';
-  if (pwd === savedPwd) {
-    document.getElementById('loginPage').style.display = 'none';
-    document.getElementById('adminPage').style.display = 'block';
-    init();
-  } else {
-    document.getElementById('loginError').style.display = 'block';
+/* ============================================================
+   管理密码校验
+   ------------------------------------------------------------
+   原来这里是 `localStorage.getItem('adminPwd') || 'admin123'`：
+   任何人打开 /admin.html 输 admin123 就能进，改密码也只改自己浏览器。
+   现在改成两层：
+     1) 明文密码不再写进源码。第一次使用时由你自行设置，设置后只保存
+        PBKDF2-SHA256(10万轮 + 随机盐) 的哈希，写在各浏览器的 IndexedDB 里。
+     2) 如果你真的想让"同一个密码在所有电脑上都成立"，把下面 CONFIG.remoteUrl
+        指向你自己的校验接口（Cloudflare Worker / Vercel Function 都行），
+        前端只把密码 POST 上去，由服务端比对，源码里永远没有明文。
+   ============================================================ */
+const ADMIN_AUTH = {
+  remoteUrl: '',          // 留空 = 单机模式（本机设置密码）；填 URL = 走服务端校验
+  dbName: 'jx_admin',
+  store: 'auth',
+  iterations: 100000
+};
+
+// Edge 适配：
+//   * 隐身模式下 indexedDB.open 可能直接抛 SecurityError，或一直不回调
+//   * 这里加超时 + 异常捕获，让登录页给出提示而不是无限等待
+function idbOpen() {
+  return new Promise((resolve, reject) => {
+    if (!window.indexedDB) {
+      reject(new Error('当前浏览器/模式禁用了 IndexedDB（隐身模式常见）'));
+      return;
+    }
+    let req;
+    try {
+      req = indexedDB.open(ADMIN_AUTH.dbName, 1);
+    } catch (e) {
+      reject(e);
+      return;
+    }
+    const timer = setTimeout(function () {
+      reject(new Error('IndexedDB 打开超时（可能被隐私模式禁用）'));
+    }, 4000);
+    req.onupgradeneeded = function () { req.result.createObjectStore(ADMIN_AUTH.store); };
+    req.onsuccess = function () { clearTimeout(timer); resolve(req.result); };
+    req.onerror = function () { clearTimeout(timer); reject(req.error || new Error('IndexedDB 打开失败')); };
+    req.onblocked = function () { clearTimeout(timer); reject(new Error('IndexedDB 被其它标签页占用')); };
+  });
+}
+
+async function idbGet(key) {
+  const db = await idbOpen();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(ADMIN_AUTH.store, 'readonly');
+    const req = tx.objectStore(ADMIN_AUTH.store).get(key);
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function idbSet(key, value) {
+  const db = await idbOpen();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(ADMIN_AUTH.store, 'readwrite');
+    tx.objectStore(ADMIN_AUTH.store).put(value, key);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
+function toHex(buf) {
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+async function deriveHash(password, saltHex) {
+  // Edge 适配：crypto.subtle 只在安全上下文（https / localhost）存在，
+  // 用 file:// 打开时这里是 undefined，必须给出明确提示而不是 TypeError。
+  if (!window.crypto || !crypto.subtle) {
+    throw new Error('当前地址无法使用浏览器加密接口（需要 https 或 localhost）');
+  }
+  const enc = new TextEncoder();
+  const salt = new Uint8Array(saltHex.match(/.{1,2}/g).map(h => parseInt(h, 16)));
+  const key = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits(
+    { name: 'PBKDF2', salt, iterations: ADMIN_AUTH.iterations, hash: 'SHA-256' },
+    key, 256
+  );
+  return toHex(bits);
+}
+
+async function hashPassword(password) {
+  if (!window.crypto || !crypto.subtle || !crypto.getRandomValues) {
+    throw new Error('当前地址无法使用浏览器加密接口（需要 https 或 localhost）');
+  }
+  const saltBytes = crypto.getRandomValues(new Uint8Array(16));
+  const saltHex = toHex(saltBytes);
+  const hash = await deriveHash(password, saltHex);
+  return { salt: saltHex, hash };
+}
+
+function timingSafeEqual(a, b) {
+  if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+}
+
+async function verifyLocal(password) {
+  const rec = await idbGet('credential');
+  if (!rec) {
+    // 首次使用：设置密码
+    const p2 = prompt('首次使用后台，请设置管理密码（至少 8 位）：');
+    if (!p2 || p2.length < 8) { showAuthNote('密码太短，未设置'); return false; }
+    const p3 = prompt('再输入一次确认：');
+    if (p2 !== p3) { showAuthNote('两次输入不一致'); return false; }
+    const hashed = await hashPassword(p2);
+    await idbSet('credential', { salt: hashed.salt, hash: hashed.hash, createdAt: Date.now() });
+    showAuthNote('密码已保存在本浏览器，下次直接输入即可');
+    return password === p2;
+  }
+  const input = await deriveHash(password, rec.salt);
+  return timingSafeEqual(input, rec.hash);
+}
+
+async function verifyRemote(password) {
+  try {
+    const res = await fetch(ADMIN_AUTH.remoteUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password })
+    });
+    if (!res.ok) return false;
+    const data = await res.json();
+    return data && data.ok === true;
+  } catch (e) {
+    showAuthNote('校验接口不可用：' + e.message);
+    return false;
   }
 }
+
+function showAuthNote(text) {
+  const el = document.getElementById('loginNote');
+  if (el) el.textContent = text || '';
+}
+
+// 登录
+async function doLogin() {
+  const pwd = document.getElementById('loginPwd').value;
+  const errEl = document.getElementById('loginError');
+  const btn = document.getElementById('loginBtn');
+  if (!pwd) { errEl.textContent = '请输入密码'; errEl.style.display = 'block'; return; }
+  btn.disabled = true;
+  btn.textContent = '校验中...';
+  let ok = false;
+  try {
+    ok = ADMIN_AUTH.remoteUrl ? await verifyRemote(pwd) : await verifyLocal(pwd);
+  } catch (e) {
+    errEl.textContent = '校验失败：' + e.message;
+    errEl.style.display = 'block';
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '登 录';
+  }
+  if (ok) {
+    document.getElementById('loginPwd').value = '';
+    errEl.style.display = 'none';
+    document.getElementById('loginPage').style.display = 'none';
+    document.getElementById('adminPage').style.display = 'block';
+    sessionStorage.setItem('adminSession', String(Date.now()));
+    init();
+  } else {
+    errEl.textContent = '密码错误，请重试';
+    errEl.style.display = 'block';
+  }
+}
+
+document.getElementById('loginBtn').addEventListener('click', doLogin);
+document.getElementById('loginPwd').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') doLogin();
+});
 
 function doLogout() {
   document.getElementById('adminPage').style.display = 'none';
   document.getElementById('loginPage').style.display = 'flex';
   document.getElementById('loginPwd').value = '';
   document.getElementById('loginError').style.display = 'none';
+  showAuthNote('');
+  sessionStorage.removeItem('adminSession');
+  // 旧版本曾把明文密码写进 localStorage，这里顺手清掉
+  try { localStorage.removeItem('adminPwd'); } catch (e) {}
 }
 
-// 修改密码
-function changePwd() {
+// 修改密码（同样是 PBKDF2 哈希，明文只存在于本条输入框内存中）
+async function changePwd() {
   const p1 = document.getElementById('newPwd').value;
   const p2 = document.getElementById('newPwd2').value;
   if (!p1) { showToast('请输入新密码'); return; }
+  if (p1.length < 8) { showToast('密码至少 8 位'); return; }
   if (p1 !== p2) { showToast('两次密码不一致'); return; }
-  localStorage.setItem('adminPwd', p1);
+  if (ADMIN_AUTH.remoteUrl) {
+    showToast('当前为服务端校验模式，请在服务端修改密码');
+    return;
+  }
+  const hashed = await hashPassword(p1);
+  await idbSet('credential', { salt: hashed.salt, hash: hashed.hash, createdAt: Date.now() });
   document.getElementById('newPwd').value = '';
   document.getElementById('newPwd2').value = '';
-  showToast('密码修改成功');
+  showToast('密码已更新（仅本浏览器生效）');
 }
 
 // 导出配置

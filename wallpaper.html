@@ -2,11 +2,28 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="color-scheme" content="light dark">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>壁纸切换 · 剑修哥</title>
+<meta name="description" content="一键切换剑修哥个人主页的壁纸，含多套桌面与移动端高清壁纸。">
+<meta name="keywords" content="剑修哥,B站UP主,我的世界,材质包,动态光影,PVP,壁纸切换">
+<meta name="author" content="剑修哥">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://jianxiu.icu/wallpaper.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="壁纸切换 · 剑修哥">
+<meta property="og:description" content="一键切换剑修哥个人主页的壁纸，含多套桌面与移动端高清壁纸。">
+<meta property="og:url" content="https://jianxiu.icu/wallpaper.html">
+<meta property="og:image" content="https://jianxiu.icu/images/avatar.jpg">
+<meta property="og:site_name" content="剑修哥">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="壁纸切换 · 剑修哥">
+<meta name="twitter:description" content="一键切换剑修哥个人主页的壁纸，含多套桌面与移动端高清壁纸。">
+<meta name="twitter:image" content="https://jianxiu.icu/images/avatar.jpg">
 <link rel="icon" type="image/jpeg" href="images/avatar.jpg">
 <link rel="apple-touch-icon" href="images/avatar.jpg">
-<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=ZCOOL+XiaoWei&family=Noto+Serif+SC:wght@400;500;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="fonts.css">
 <style>
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -141,7 +158,9 @@ body {
   .wallpaper-grid { grid-template-columns: 1fr; gap: 16px; }
 }
 </style>
-</head>
+<!-- Edge（Chromium 内核）兼容层：必须在其它脚本之前加载 -->
+<link rel="stylesheet" href="edge-compat.css">
+<script src="edge-compat.js"></script></head>
 <body>
 
 <div class="wallpaper-bg" id="wallpaperBg"></div>
@@ -156,7 +175,7 @@ body {
   <!-- 壁纸卡片由JS生成 -->
 </div>
 
-<a href="/" class="back-home">← 返回首页</a>
+<a href="index.html" class="back-home">← 返回首页</a>
 
 <div id="toast" class="toast"><span>壁纸已切换</span></div>
 

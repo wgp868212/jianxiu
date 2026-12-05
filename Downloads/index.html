@@ -4,9 +4,24 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>剑修哥 · 资源下载</title>
+  <meta name="description" content="剑修哥的资源下载页：蓝盾下载（Radmin LAN 远程局域网工具）等游戏相关工具。">
+  <meta name="keywords" content="剑修哥,B站UP主,我的世界,材质包,动态光影,PVP,资源下载">
+  <meta name="author" content="剑修哥">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://jianxiu.icu/Downloads/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="资源下载 · 剑修哥">
+  <meta property="og:description" content="剑修哥的资源下载页：蓝盾下载（Radmin LAN 远程局域网工具）等游戏相关工具。">
+  <meta property="og:url" content="https://jianxiu.icu/Downloads/">
+  <meta property="og:image" content="https://jianxiu.icu/images/avatar.jpg">
+  <meta property="og:site_name" content="剑修哥">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="资源下载 · 剑修哥">
+  <meta name="twitter:description" content="剑修哥的资源下载页：蓝盾下载（Radmin LAN 远程局域网工具）等游戏相关工具。">
+  <meta name="twitter:image" content="https://jianxiu.icu/images/avatar.jpg">
 <link rel="icon" type="image/jpeg" href="../images/avatar.jpg">
 <link rel="apple-touch-icon" href="../images/avatar.jpg">
-<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=ZCOOL+XiaoWei&family=Noto+Serif+SC:wght@400;500;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="../fonts.css">
 <style>
 /* ============================================
    剑修哥 · 資源下載
@@ -316,7 +331,9 @@ body {
   .download-buttons { grid-template-columns: 1fr; }
 }
 </style>
-</head>
+<!-- Edge（Chromium 内核）兼容层：必须在其它脚本之前加载 -->
+<link rel="stylesheet" href="../edge-compat.css">
+<script src="../edge-compat.js"></script></head>
 <body>
 
 <div class="bg-layer">
@@ -329,20 +346,25 @@ body {
 </div>
 
 <nav class="top-nav">
-  <a href="/" class="nav-left">
-    <img src="images/avatar.jpg" alt="剑修哥" class="nav-avatar">
+  <a href="../index.html" class="nav-left">
+    <img src="../images/avatar.jpg" alt="剑修哥" class="nav-avatar">
     <div class="nav-title">剑修哥 · 个人主页</div>
   </a>
   <button class="nav-toggle" onclick="toggleNavMenu()">
     <span></span><span></span><span></span>
   </button>
   <ul class="nav-menu">
-    <li><a href="/">首页</a></li>
-    <li><a href="/#videos">视频</a></li>
-    <li><a href="/Downloads" class="active">下载</a></li>
-    <li><a href="/rz">日志</a></li>
-    <li><a href="/ds">赞赏</a></li>
-    <li><a href="/jr" style="color:#0099FF;">加入官方群</a></li>
+    <!-- 用相对路径 + .html，静态托管(GitHub Pages / Netlify / 宝塔)都能直接跑；
+         原来的 /rz /ds /jr 无扩展名路径在纯静态服务器上会 404 -->
+    <li><a href="../index.html">首页</a></li>
+    <li><a href="../index.html#videos">视频</a></li>
+    <li><a href="./index.html" class="active">下载</a></li>
+    <li><a href="../rz.html">日志</a></li>
+    <li><a href="../lyb.html">留言板</a></li>
+    <li><a href="../yx.html">🎮 游戏</a></li>
+    <li><a href="../wallpaper.html">壁纸</a></li>
+    <li><a href="../ds.html">赞赏</a></li>
+    <li><a href="../jr.html" style="color:#0099FF;">加入官方群</a></li>
     <li><a href="https://space.bilibili.com/36518358" target="_blank" rel="noopener noreferrer" class="nav-bilibili">B站</a></li>
   </ul>
   <div class="nav-time" id="navTime">
@@ -380,9 +402,17 @@ body {
         </div>
         <span class="dl-btn-badge">推荐</span>
       </a>
+      <a href="https://wwbby.lanzoub.com/irAlz44hl17a" target="_blank" rel="noopener noreferrer" class="dl-btn">
+        <div class="dl-btn-icon">📦</div>
+        <div class="dl-btn-text">
+          <div class="dl-btn-name">备用线路</div>
+          <div class="dl-btn-desc">与上方同一份文件，蓝奏云换域名时用这个</div>
+        </div>
+        <span class="dl-btn-badge">备用</span>
+      </a>
     </div>
     <div class="download-tip">
-      💡 国内用户推荐使用「蓝奏云下载」，速度更快更稳定。
+      💡 推荐使用「蓝奏云下载」，速度更快更稳定；蓝奏云失效时请走夸克网盘备用线路。
     </div>
   </div>
 
@@ -391,7 +421,7 @@ body {
       <span class="footer-seal-text">劍</span>
     </div>
     <p class="footer-text">剑修哥 · 个人主页 · 資源下載</p>
-    <a href="/" class="back-home">← 返回首页</a>
+    <a href="../index.html" class="back-home">← 返回首页</a>
   </footer>
 
 </main>

@@ -2,7 +2,9 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="color-scheme" content="light dark">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>剑修哥 · B站UP主个人主页 | 我的世界材质包与游戏教程</title>
 <meta name="description" content="剑修哥的个人主页，B站游戏UP主（UID:36518358），专注我的世界材质包、动态模糊光影、PVP技巧与软件下载教程。粉丝群1003572258。">
 <meta name="keywords" content="剑修哥,B站UP主,我的世界,材质包,动态模糊,光影,PVP,布吉岛,游戏教程,蓝盾下载">
@@ -27,7 +29,7 @@
 
 <link rel="icon" type="image/jpeg" href="images/avatar.jpg">
 <link rel="apple-touch-icon" href="images/avatar.jpg">
-<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=ZCOOL+XiaoWei&family=Noto+Serif+SC:wght@400;500;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<!-- 字体：全部使用系统自带（原 miaoda 三款中文字体合计 13.7MB，是首屏卡顿主因） -->
 <style>
 /* ============================================
    劍修哥 · 個人主頁 樣式表
@@ -44,11 +46,11 @@
   --cinnabar: #ff6b9d; --cinnabar-light: #ff8fb8; --cinnabar-deep: #e0527f;
   --jade: #5ab0ff; --jade-light: #8cc8ff; --jade-deep: #3a8fdb;
   --gold: #ffb84d; --gold-light: #ffd78a; --gold-deep: #e69c30;
-  --font-display: 'ZCOOL KuaiLe', 'Poppins', 'Noto Sans SC', cursive;
-  --font-serif: 'Noto Sans SC', 'PingFang SC', sans-serif;
-  --font-sans: 'Poppins', 'Noto Sans SC', sans-serif;
-  --font-title: 'ZCOOL KuaiLe', cursive;
-  --font-english: 'Poppins', sans-serif;
+  --font-display: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+  --font-serif: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-sans: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-title: 'STKaiti', 'KaiTi', 'PingFang SC', 'Microsoft YaHei', serif;
+  --font-english: 'Segoe UI', 'Noto Sans SC', sans-serif;
   /* iOS毛玻璃 */
   --glass-bg: rgba(255,255,255,0.55);
   --glass-bg-strong: rgba(255,255,255,0.7);
@@ -79,8 +81,7 @@ button:active,
 .bilibili-btn:active,
 .group-copy-btn:active,
 .wallpaper-btn:active,
-.card:active,
-.intro-skip:active {
+.card:active {
   animation: pressJitter 0.09s steps(4) infinite;
 }
 
@@ -88,7 +89,7 @@ body {
   font-family: var(--font-serif); color: var(--ink-dark);
   min-height: 100vh;
   overflow-x: hidden; position: relative; line-height: 1.7;
-  user-select: none; -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none;
+  user-select: text;
   
   background-size: cover;
   background-position: center;
@@ -136,9 +137,9 @@ body { background: var(--paper-base); }
   position: fixed; top: 0; left: 0; right: 0; z-index: 100;
   display: flex; align-items: center; justify-content: center;
   padding: 14px 32px;
-  background: rgba(255,255,255,0.45);
-  -webkit-backdrop-filter: blur(15px) saturate(180%);
-  backdrop-filter: blur(15px) saturate(180%);
+  background: rgba(255,255,255,0.72);
+  -webkit-backdrop-filter: blur(8px) saturate(140%);
+  backdrop-filter: blur(8px) saturate(140%);
   border-bottom: 1px solid rgba(255,255,255,0.5);
   box-shadow: 0 4px 30px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.6);
 }
@@ -914,13 +915,6 @@ body { background: var(--paper-base); }
 }
 
 @media (max-width: 768px) {
-  .intro-title { font-size: 56px; letter-spacing: 16px; padding-left: 16px; }
-  .intro-title::before, .intro-title::after { width: 30px; }
-  .intro-title::before { left: -40px; }
-  .intro-title::after { right: -40px; }
-  .intro-subtitle { font-size: 14px; letter-spacing: 4px; }
-  .intro-ink-burst { width: 400px; height: 400px; }
-  .intro-ink-splash { width: 300px; height: 300px; }
   .download-modal { padding: 28px 20px; }
   .download-modal-title { font-size: 20px; }
   .download-option { padding: 14px 16px; }
@@ -1118,12 +1112,27 @@ body { background: var(--paper-base); }
 /* FPS 显示器 */
 .fps-counter {
   position: fixed; bottom: 12px; left: 12px; z-index: 999;
-  padding: 5px 10px; background: rgba(20, 15, 10, 0.75);
-  border: 1px solid rgba(201,169,110,0.3); border-radius: 4px;
+  padding: 8px 12px; background: rgba(20, 15, 10, 0.82);
+  border: 1px solid rgba(201,169,110,0.3); border-radius: 6px;
   font-family: 'Consolas', 'Monaco', monospace; font-size: 12px;
+  line-height: 1.65;
   color: #a0d8a0; letter-spacing: 0.5px;
   pointer-events: none; user-select: none;
   transition: color 0.3s;
+  /* 多行诊断信息：保留换行、限制宽度、不被其它浮动元素压住 */
+  white-space: pre;
+  max-width: min(420px, calc(100vw - 120px));
+  overflow: hidden;
+  border-left: 3px solid rgba(160, 216, 160, 0.6);
+}
+.fps-counter.warn { border-left-color: rgba(224, 192, 96, 0.8); }
+.fps-counter.low { border-left-color: rgba(224, 112, 96, 0.9); }
+@media (max-width: 768px) {
+  .fps-counter {
+    font-size: 11px;
+    bottom: 56px;   /* 手机上让开底部壁纸按钮 */
+    max-width: calc(100vw - 24px);
+  }
 }
 .fps-counter.warn { color: #e0c060; }
 .fps-counter.low { color: #e07060; }
@@ -1209,8 +1218,9 @@ body { background: var(--paper-base); }
 .download-modal,
 .hero-info-card {
   background: var(--glass-bg) !important;
-  backdrop-filter: blur(var(--glass-blur)) !important;
-  -webkit-backdrop-filter: blur(var(--glass-blur)) !important;
+  /* 性能：blur(8px) -> blur(4px)，视觉几乎一致，合成开销减半 */
+  backdrop-filter: blur(4px) !important;
+  -webkit-backdrop-filter: blur(4px) !important;
   border: 1px solid var(--glass-border) !important;
   box-shadow: var(--glass-shadow) !important;
 }
@@ -1225,9 +1235,9 @@ body { background: var(--paper-base); }
 
 /* 导航栏增强毛玻璃 */
 .top-nav {
-  background: rgba(255,255,255,0.5) !important;
-  backdrop-filter: blur(10px) !important;
-  -webkit-backdrop-filter: blur(10px) !important;
+  background: rgba(255,255,255,0.72) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
   border-bottom: 1px solid rgba(255,255,255,0.3);
 }
 
@@ -1265,9 +1275,119 @@ body { background: var(--paper-base); }
   .wallpaper-label { display: none; }
 }
 
-/* 性能优化：禁用重特效 */
+/* ============================================================
+   性能：关掉「一直在跑但看不出差别」的动画
+   ------------------------------------------------------------
+   Chrome / Edge 每一帧只要检测到任意合成动画仍在 running，就会持续
+   走一遍渲染流水线；开屏动画结束后这些都没意义，必须让它们停下。
+   ============================================================ */
 #particleCanvas, #starTrailCanvas, #swordSlash { display: none !important; }
 .avatar-outer-ring, .avatar-middle-ring, .avatar-inner-ring { animation: none !important; }
+
+/* 卡片内部提升为独立合成层：
+   否则卡片的 backdrop-filter 会去"取景"背后的 .page-wrapper / body，
+   每帧都要重新模糊整页 —— 这是滚动掉帧最贵的一项。 */
+.stat-card, .video-card, .reward-card, .group-card, .ad-banner,
+.footer-content, .download-modal, .hero-info-card, .profile-card {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+}
+
+/* ============================================================
+   无 GPU 渲染模式（Edge 关掉硬件加速 / 显卡驱动被拉黑 /
+   远程桌面 / 虚拟机 / 节能模式）
+   ------------------------------------------------------------
+   这正是「Chrome 不卡、Edge 卡」的根因：
+     Chrome 默认开硬件加速 → backdrop-filter 交给 GPU，几乎不要钱
+     Edge 硬件加速被关 → backdrop-filter 变成 CPU 软件合成
+                         每帧要对整屏做一次高斯模糊，直接掉到个位数帧
+   解决办法：一旦检测到无 GPU，就把所有毛玻璃降级为不透明背景。
+   视觉上只是少了点通透感，帧率立刻回来。
+   ============================================================ */
+html.ec-nogpu .stat-card,
+html.ec-nogpu .video-card,
+html.ec-nogpu .reward-card,
+html.ec-nogpu .group-card,
+html.ec-nogpu .ad-banner,
+html.ec-nogpu .footer-content,
+html.ec-nogpu .download-modal,
+html.ec-nogpu .hero-info-card,
+html.ec-nogpu .profile-card,
+html.ec-nogpu .glass-card,
+html.ec-nogpu .top-nav,
+html.ec-nogpu .theme-toggle,
+html.ec-nogpu .wallpaper-switcher,
+html.ec-nogpu .page-wrapper,
+html.ec-nogpu .login-modal,
+html.ec-nogpu .msg-form,
+html.ec-nogpu .msg-item {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: rgba(255, 255, 255, 0.93) !important;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* 无 GPU 时，大范围 filter: blur 同样是 CPU 杀手 */
+html.ec-nogpu .liquid-orb,
+html.ec-nogpu .intro-glow,
+html.ec-nogpu .profile-glow,
+html.ec-nogpu [class*="-glow"] {
+  filter: none !important;
+  background: radial-gradient(circle, rgba(255, 107, 157, 0.10) 0%, transparent 70%) !important;
+  animation: none !important;
+}
+
+/* 无 GPU 时别开 content-visibility 的"抢先播"特性，某些驱动组合下反而更慢 */
+html.ec-nogpu .stats-section,
+html.ec-nogpu .fan-section,
+html.ec-nogpu .bili-section,
+html.ec-nogpu .ad-section,
+html.ec-nogpu .page-footer {
+  content-visibility: visible !important;
+}
+
+/* 低端机 / 省电模式：彻底关掉毛玻璃，改用实色半透明
+   backdrop-filter 在 4 核以下的机器上是"卡成 PPT"的直接原因 */
+@media (prefers-reduced-motion: reduce), (max-width: 480px) {
+  .stat-card, .video-card, .reward-card, .group-card, .ad-banner,
+  .footer-content, .download-modal, .hero-info-card, .profile-card,
+  .top-nav, .theme-toggle {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: rgba(255,255,255,0.86) !important;
+  }
+}
+
+/* 触屏设备：去掉所有 hover 才需要的过渡，省掉不必要的样式重算 */
+@media (hover: none) {
+  .video-card, .glass-card, .stat-card, .nav-avatar, .wallpaper-btn {
+    transition: none !important;
+  }
+}
+
+/* 全屏壁纸层单独成层，滚动时不再触发整页重绘 */
+.wallpaper-bg {
+  transform: translateZ(0);
+  contain: strict;
+  will-change: auto;
+}
+
+/* 图片解码提示 */
+img { content-visibility: auto; }
+
+/* 首屏之下的区块让浏览器跳过渲染，滚动直接省掉大量帧 */
+.stats-section, .fan-section, .bili-section, .ad-section, .page-footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 320px;
+}
+
+/* 毛玻璃层：不要为了一个静态模糊常驻独立合成层 */
+.stat-card, .video-card, .reward-card, .group-card, .ad-banner,
+.footer-content, .download-modal, .hero-info-card, .top-nav,
+.theme-toggle, .fps-counter {
+  will-change: auto;
+}
 
 /* FPS显示器调整 */
 #fpsDisplay {
@@ -1289,8 +1409,15 @@ body { background: var(--paper-base); }
     rgba(255,255,255,0.15) 50%,
     rgba(255,255,255,0.25) 100%
   );
-  backdrop-filter: blur(30px) saturate(200%) brightness(1.1);
-  -webkit-backdrop-filter: blur(30px) saturate(200%) brightness(1.1);
+  /* 性能：大容器不做 backdrop-filter（整屏逆合成，Edge/Chrome 上滚动时是最大开销），改用半透明渐变模拟 */
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: linear-gradient(
+    135deg,
+    rgba(255,255,255,0.72) 0%,
+    rgba(255,255,255,0.58) 50%,
+    rgba(255,255,255,0.66) 100%
+  );
   border: 1px solid rgba(255,255,255,0.5);
   border-radius: 32px;
   box-shadow: 
@@ -1344,8 +1471,8 @@ body { background: var(--paper-base); }
     rgba(255,255,255,0.4) 0%, 
     rgba(255,255,255,0.15) 100%
   );
-  backdrop-filter: blur(24px) saturate(180%) brightness(1.05);
-  -webkit-backdrop-filter: blur(24px) saturate(180%) brightness(1.05);
+  backdrop-filter: blur(6px) saturate(150%);
+  -webkit-backdrop-filter: blur(6px) saturate(150%);
   border: 1px solid rgba(255,255,255,0.45);
   border-radius: 24px;
   box-shadow: 
@@ -1633,243 +1760,202 @@ body { background: var(--paper-base); }
   .profile-name { font-size: 24px; }
 }
 
-/* ===== 开场动画（jiejoe 风格：三行大字 + 绿色光晕） ===== */
+/* ===== 开场动画（GSAP + 粒子隧道 · B站剑修） ===== */
 .intro-overlay {
   position: fixed; inset: 0; z-index: 9999;
-  background: #0a0a0a;
+  background:
+    radial-gradient(ellipse 105% 74% at 20% -8%, rgba(255,107,157,0.34) 0%, rgba(190,55,100,0.15) 44%, transparent 70%),
+    radial-gradient(ellipse 95% 80% at 86% 108%, rgba(255,130,170,0.26) 0%, rgba(140,35,78,0.11) 46%, transparent 70%),
+    radial-gradient(ellipse 130% 100% at 50% 44%, #24101c 0%, #120812 42%, #070308 78%),
+    #050205;
   overflow: hidden;
-  transition: opacity 0.6s ease, visibility 0.6s;
 }
-.intro-overlay.hide { opacity: 0; visibility: hidden; pointer-events: none; }
 
-/* 左右绿色光晕 */
+/* 粒子层：透明底，只画粒子；背景渐变由 .intro-overlay 负责 */
+#introCanvas {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  display: block;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.intro-overlay::after {
+  content: '';
+  position: absolute; inset: 0; pointer-events: none;
+  z-index: 2;
+  background: radial-gradient(ellipse at 50% 50%, transparent 30%, rgba(0,0,0,0.62) 100%);
+}
 .intro-glow {
-  position: absolute;
-  width: 60vw; height: 80vh;
-  border-radius: 50%;
+  position: absolute; border-radius: 50%;
   filter: blur(80px);
   pointer-events: none;
+  z-index: 0;
+  will-change: transform, opacity;
 }
-.intro-glow-left {
-  top: -10%; left: -15%;
-  background: radial-gradient(circle, rgba(255,107,157,0.25) 0%, transparent 70%);
-  animation: glowPulse 4s ease-in-out infinite;
+.intro-glow.g1 {
+  width: 58vw; height: 76vh; top: -18%; left: -16%;
+  background: radial-gradient(circle, rgba(255,107,157,0.28) 0%, rgba(255,107,157,0.05) 46%, transparent 72%);
 }
-.intro-glow-right {
-  bottom: -10%; right: -15%;
-  background: radial-gradient(circle, rgba(255,107,157,0.2) 0%, transparent 70%);
-  animation: glowPulse 4s ease-in-out infinite reverse;
+.intro-glow.g2 {
+  width: 54vw; height: 72vh; bottom: -20%; right: -14%;
+  background: radial-gradient(circle, rgba(255,140,180,0.20) 0%, rgba(255,184,77,0.06) 44%, transparent 72%);
 }
-@keyframes glowPulse {
-  0%, 100% { opacity: 0.6; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.1); }
+.intro-grid {
+  position: absolute; inset: 0; pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(45deg, rgba(255,107,157,0.042) 1px, transparent 1px),
+    linear-gradient(-45deg, rgba(240,57,122,0.030) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 16%, transparent 72%);
+  mask-image: radial-gradient(ellipse at center, #000 16%, transparent 72%);
 }
 
-/* 背景斜向线条 */
-.intro-diaglines {
-  position: absolute; inset: 0;
-  background-image:
-    linear-gradient(45deg, rgba(255,107,157,0.04) 1px, transparent 1px),
-    linear-gradient(-45deg, rgba(255,107,157,0.03) 1px, transparent 1px);
-  background-size: 60px 60px;
+/* 中心：粒子字在画布中央，DOM 内容落在字下方 */
+.intro-core {
+  position: absolute; left: 0; right: 0; top: 67%;
+  z-index: 5;
+  display: flex; flex-direction: column; align-items: center;
+  will-change: transform, opacity;
+}
+
+.intro-mark {
+  position: relative; flex: 0 0 auto;
+  width: 56px; height: 56px;
+  margin-bottom: 18px;
+}
+.intro-mark::after {
+  content: ''; position: absolute; inset: 0; border-radius: 50%;
+  background: radial-gradient(circle at 50% 38%, transparent 50%, rgba(20,6,12,0.42) 100%);
   pointer-events: none;
 }
-
-/* 主内容区 */
-.intro-main {
-  position: relative;
-  z-index: 2;
-  width: 100%; height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 2vw;
+.intro-mark-img {
+  display: block; width: 100%; height: 100%;
+  border-radius: 50%; object-fit: cover;
+  box-shadow: 0 0 26px rgba(255,107,157,0.45), 0 0 0 1px rgba(255,190,210,0.34);
 }
-
-/* 左侧徽章 */
-.intro-badge {
-  position: relative;
-  width: clamp(60px, 8vw, 100px);
-  height: clamp(60px, 8vw, 100px);
-  flex-shrink: 0;
-  opacity: 0;
-  animation: badgeIn 0.6s ease 0.2s forwards, badgeSpin 12s linear infinite 0.8s;
-}
-@keyframes badgeIn {
-  from { opacity: 0; transform: scale(0.5) rotate(-30deg); }
-  to { opacity: 1; transform: scale(1) rotate(0deg); }
-}
-@keyframes badgeSpin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-.intro-badge-svg {
-  width: 100%; height: 100%;
-}
-.intro-badge-face {
-  position: absolute;
-  top: 50%; left: 50%;
-  transform: translate(-50%, -50%);
-  width: 40%; height: 40%;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0 30%;
-}
-.badge-eye {
-  width: 18%; height: 18%;
-  background: #ff6b9d;
+.intro-mark-ring {
+  position: absolute; inset: -7px;
   border-radius: 50%;
-}
-.badge-mouth {
-  width: 50%; height: 12%;
-  border: 2px solid #ff6b9d;
-  border-top: none;
-  border-radius: 0 0 50% 50%;
+  border: 1px dashed rgba(255,150,185,0.50);
+  will-change: transform, opacity;
 }
 
-/* 三行大字 */
-.intro-bigwords {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  line-height: 0.95;
+.intro-sub-wrap {
+  display: flex; align-items: center; justify-content: center;
+  gap: clamp(10px, 1.2vw, 18px);
 }
-.intro-line {
-  font-family: 'Poppins', 'Noto Sans SC', sans-serif;
-  font-weight: 900;
-  font-size: clamp(40px, 9vw, 130px);
-  letter-spacing: -1px;
-  text-transform: uppercase;
+.intro-sub-diamond {
+  width: 5px; height: 5px;
+  background: rgba(255,169,196,0.75);
+  transform: rotate(45deg);
   opacity: 0;
-  transform: translateY(40px);
-  animation: lineIn 0.5s cubic-bezier(0.23, 1, 0.32, 1) forwards;
 }
-@keyframes lineIn {
-  to { opacity: 1; transform: translateY(0); }
-}
-.line1 { color: #f5f5f5; animation-delay: 0.1s; }
-.line2 { color: #ff6b9d; animation-delay: 0.25s; margin-left: 2vw; }
-.line3 { color: #f5f5f5; animation-delay: 0.4s; margin-left: 5vw; }
-.outline-word {
-  color: transparent;
-  -webkit-text-stroke: 2px #ff6b9d;
-  text-stroke: 2px #ff6b9d;
-}
-
-/* 右侧三角形装饰 */
-.intro-triangle {
-  width: clamp(100px, 14vw, 200px);
-  flex-shrink: 0;
+.intro-subtitle {
+  font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: clamp(11px, 1.02vw, 15px);
+  font-weight: 400;
+  letter-spacing: 0.26em;
+  color: rgba(255,235,242,0.68);
+  white-space: nowrap;
   opacity: 0;
-  animation: triIn 0.8s ease 0.5s forwards, triFloat 5s ease-in-out infinite 1.3s;
 }
-@keyframes triIn {
-  from { opacity: 0; transform: rotate(-15deg) scale(0.5); }
-  to { opacity: 1; transform: rotate(0deg) scale(1); }
-}
-@keyframes triFloat {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-15px) rotate(2deg); }
-}
-.intro-triangle svg { width: 100%; height: auto; }
-
-/* 三角形小球动画 */
-.tri-dot {
-  animation: dotFloat 3s ease-in-out infinite;
-}
-.dot1 { animation-delay: 0s; }
-.dot2 { animation-delay: 0.3s; }
-.dot3 { animation-delay: 0.6s; }
-.dot4 { animation-delay: 0.9s; }
-.dot5 { animation-delay: 1.2s; }
-@keyframes dotFloat {
-  0%, 100% { transform: translateY(0); opacity: 1; }
-  50% { transform: translateY(-8px); opacity: 0.7; }
+.intro-logo-rule {
+  width: 96px; height: 1px; margin-top: 14px;
+  background: linear-gradient(90deg, transparent, rgba(255,107,157,0.85), rgba(255,184,77,0.50), transparent);
+  transform-origin: center;
+  opacity: 0;
 }
 
-/* 底部 */
-.intro-bottom {
-  position: absolute;
-  bottom: 5vh;
-  left: 50%;
+/* 四周装饰 */
+.intro-deco { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.ring-wrap {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+}
+.ring-svg { width: min(66vmin, 640px); height: auto; overflow: visible; }
+.ring-svg .r-outer { stroke: rgba(255,225,235,0.13); stroke-width: 1; stroke-dasharray: 2 9; }
+.ring-svg .r-inner { stroke: rgba(255,120,160,0.26); stroke-width: 1; stroke-dasharray: 1 11; }
+
+.deco-corner {
+  position: absolute; width: 40px; height: 40px;
+  border-style: solid; border-width: 0;
+  border-color: rgba(255,200,215,0.24);
+}
+.deco-corner::after {
+  content: ''; position: absolute;
+  width: 3px; height: 3px;
+  background: rgba(255,190,210,0.65);
+}
+.deco-corner.tl { top: 34px; left: 34px; border-top-width: 1px; border-left-width: 1px; }
+.deco-corner.tr { top: 34px; right: 34px; border-top-width: 1px; border-right-width: 1px; }
+.deco-corner.bl { bottom: 34px; left: 34px; border-bottom-width: 1px; border-left-width: 1px; }
+.deco-corner.br { bottom: 34px; right: 34px; border-bottom-width: 1px; border-right-width: 1px; }
+.deco-corner.tl::after { top: -1px; left: -1px; }
+.deco-corner.tr::after { top: -1px; right: -1px; }
+.deco-corner.bl::after { bottom: -1px; left: -1px; }
+.deco-corner.br::after { bottom: -1px; right: -1px; }
+
+.deco-ruler {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  display: flex; flex-direction: column; gap: 11px;
+}
+.deco-ruler.left { left: 40px; align-items: flex-start; }
+.deco-ruler.right { right: 40px; align-items: flex-end; }
+.deco-ruler span {
+  display: block; width: 13px; height: 1px;
+  background: rgba(255,215,228,0.55);
+  transform-origin: center;
+}
+.deco-ruler span:nth-child(1) { background: rgba(255,215,228,0.10); }
+.deco-ruler span:nth-child(2) { background: rgba(255,215,228,0.18); }
+.deco-ruler span:nth-child(3) { background: rgba(255,215,228,0.30); }
+.deco-ruler span:nth-child(4) { background: rgba(255,215,228,0.46); }
+.deco-ruler span:nth-child(5) { background: rgba(255,107,157,0.72); }
+.deco-ruler span:nth-child(6) { background: rgba(255,215,228,0.46); }
+.deco-ruler span:nth-child(7) { background: rgba(255,215,228,0.30); }
+.deco-ruler span:nth-child(8) { background: rgba(255,215,228,0.18); }
+.deco-ruler span:nth-child(9) { background: rgba(255,215,228,0.10); }
+
+.deco-rule {
+  position: absolute; left: 50%; width: min(520px, 54vw); height: 1px;
   transform: translateX(-50%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  z-index: 2;
+  background: linear-gradient(90deg, transparent, rgba(255,190,210,0.22), transparent);
+}
+.deco-rule.top { top: 62px; }
+.deco-rule.bottom { bottom: 62px; }
+
+.deco-dot {
+  position: absolute; border-radius: 50%;
+  will-change: transform, opacity;
   opacity: 0;
-  animation: bottomIn 0.6s ease 0.7s forwards;
-}
-@keyframes bottomIn {
-  from { opacity: 0; transform: translateX(-50%) translateY(20px); }
-  to { opacity: 1; transform: translateX(-50%) translateY(0); }
 }
 
-/* 告示牌 */
-.intro-sign {
-  width: 44px; height: 52px;
-  margin-bottom: 4px;
-  transform-origin: bottom center;
-  animation: signSwing 4s ease-in-out infinite;
-}
-@keyframes signSwing {
-  0%, 100% { transform: rotate(0deg); }
-  20% { transform: rotate(-12deg); }
-  40% { transform: rotate(10deg); }
-  60% { transform: rotate(-6deg); }
-  80% { transform: rotate(4deg); }
-}
-.intro-sign svg { width: 100%; height: 100%; }
-
-/* 点击进入提示 */
-.intro-click-hint {
-  font-family: 'Poppins', 'Noto Sans SC', sans-serif;
-  font-size: 12px;
-  letter-spacing: 4px;
-  color: rgba(255,255,255,0.5);
-  margin-bottom: 8px;
-  animation: hintBlink 1.5s ease-in-out infinite;
-}
-@keyframes hintBlink {
-  0%, 100% { opacity: 0.3; }
-  50% { opacity: 0.9; }
-}
-
-.intro-scroll-text {
-  font-family: 'Poppins', monospace;
-  font-size: 11px;
-  letter-spacing: 3px;
-  color: rgba(255,107,157,0.7);
-  text-transform: uppercase;
-}
-.intro-scroll-cn {
-  font-family: 'Noto Sans SC', sans-serif;
-  font-size: 12px;
-  letter-spacing: 4px;
-  color: rgba(255,107,157,0.5);
-}
-
-/* 响应式 */
 @media (max-width: 768px) {
-  .intro-main { gap: 0; padding: 0 4vw; justify-content: center; }
-  .intro-badge { display: none; }
-  .intro-triangle { display: none; }
-  .intro-bigwords { align-items: center; }
-  .intro-line {
-    font-size: clamp(28px, 10vw, 56px);
-    text-align: center;
-  }
-  .line2 { margin-left: 0; }
-  .line3 { margin-left: 0; }
-  .outline-word { -webkit-text-stroke: 1.5px #ff6b9d; }
-  .intro-bottom { bottom: 4vh; gap: 4px; }
-  .intro-sign { width: 36px; height: 42px; }
-  .intro-click-hint { font-size: 10px; letter-spacing: 3px; margin-bottom: 6px; }
-  .intro-scroll-text { font-size: 9px; letter-spacing: 2px; }
-  .intro-scroll-cn { font-size: 10px; letter-spacing: 3px; }
+  .intro-core { top: 66%; }
+  .intro-mark { width: 46px; height: 46px; margin-bottom: 14px; }
+  .intro-mark-ring { inset: -6px; }
+  .intro-logo-rule { width: 64px; margin-top: 12px; }
+  .intro-sub-wrap { gap: 9px; }
+  .intro-subtitle { font-size: 10.5px; letter-spacing: 0.20em; }
+  .intro-sub-diamond { width: 4px; height: 4px; }
+  .ring-svg { width: 84vmin; }
+  .deco-corner { width: 26px; height: 26px; }
+  .deco-corner.tl { top: 22px; left: 22px; }
+  .deco-corner.tr { top: 22px; right: 22px; }
+  .deco-corner.bl { bottom: 22px; left: 22px; }
+  .deco-corner.br { bottom: 22px; right: 22px; }
+  .deco-ruler { display: none; }
+  .deco-rule { width: 64vw; }
+  .deco-rule.top { top: 44px; }
+  .deco-rule.bottom { bottom: 44px; }
+  .deco-dot.minor { display: none; }
+  .intro-glow.g1 { width: 92vw; height: 62vh; }
+  .intro-glow.g2 { width: 82vw; height: 58vh; }
+}
+@media (max-width: 420px) {
+  .intro-subtitle { font-size: 9.5px; letter-spacing: 0.16em; }
 }
 
 /* ===== 站点统计 ===== */
@@ -2074,8 +2160,8 @@ body { background: var(--paper-base); }
   position: fixed; bottom: 20px; right: 20px; z-index: 9999;
   width: 48px; height: 48px; border-radius: 50%;
   background: linear-gradient(135deg, rgba(255,255,255,0.5), rgba(255,255,255,0.2));
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(6px) saturate(150%);
+  -webkit-backdrop-filter: blur(6px) saturate(150%);
   border: 1px solid rgba(255,255,255,0.5);
   cursor: pointer; font-size: 20px;
   display: flex; align-items: center; justify-content: center;
@@ -2277,7 +2363,6 @@ button, .btn, .nav-login-btn, .submit-btn {
 }
 
 </style>
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
 <script type="application/ld+json">
 {
@@ -2300,87 +2385,91 @@ button, .btn, .nav-login-btn, .submit-btn {
 }
 </script>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href='https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=ZCOOL+KuaiLe&family=Poppins:wght@300;400;500;600;700;800;900&display=swap' rel='stylesheet'>
-</head>
+<link rel="preload" as="image" href="images/wallpapers/wp1-desktop.jpg" media="(min-width: 769px)" fetchpriority="high">
+<link rel="preload" as="image" href="images/wallpapers/wp1-mobile.jpg" media="(max-width: 768px)" fetchpriority="high">
+<!-- 首屏壁纸直出，避免 JS 接管前白闪；与上方 preload 同地址，不会重复下载 -->
+<style>
+.wallpaper-bg{background-image:url('images/wallpapers/wp1-desktop.jpg');background-size:cover;background-position:center;background-repeat:no-repeat}
+@media (max-width:768px){.wallpaper-bg{background-image:url('images/wallpapers/wp1-mobile.jpg')}}
+</style>
+<!-- Edge（Chromium 内核）兼容层：必须在其它脚本之前加载 -->
+<link rel="stylesheet" href="edge-compat.css">
+<script src="edge-compat.js"></script></head>
 <body>
 <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="切换深色/浅色模式">🌙</button>
 <div class="liquid-orb pink"></div>
 <div class="liquid-orb blue"></div>
 <div class="liquid-orb gold"></div>
 
-
-<!-- 开场动画（jiejoe 风格：三行大字 + 绿色光晕 + 装饰） -->
+<!-- 开场动画（GSAP + 粒子隧道 · B站剑修） -->
 <div class="intro-overlay" id="introOverlay">
-  <!-- 背景光晕 -->
-  <div class="intro-glow intro-glow-left"></div>
-  <div class="intro-glow intro-glow-right"></div>
-  <!-- 背景斜线 -->
-  <div class="intro-diaglines"></div>
+  <div class="intro-glow g1"></div>
+  <div class="intro-glow g2"></div>
+  <div class="intro-grid"></div>
+  <canvas id="introCanvas" aria-hidden="true"></canvas>
 
-  <!-- 主内容区 -->
-  <div class="intro-main">
-    <!-- 左侧徽章 -->
-    <div class="intro-badge" id="introBadge">
-      <svg class="intro-badge-svg" viewBox="0 0 100 100">
-        <defs>
-          <path id="badgeCircle" d="M 50,50 m -37,0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" />
-        </defs>
-        <text font-size="8.5" letter-spacing="2" fill="#ff6b9d" font-family="Poppins, monospace">
-          <textPath href="#badgeCircle">JIANXIU · FANCY · JIANXIU · FANCY · </textPath>
-        </text>
-      </svg>
-      <div class="intro-badge-face">
-        <span class="badge-eye"></span>
-        <span class="badge-eye"></span>
-        <span class="badge-mouth"></span>
-      </div>
-    </div>
-
-    <!-- 三行大字 -->
-    <div class="intro-bigwords">
-      <div class="intro-line line1" id="introLine1">BE WILD!</div>
-      <div class="intro-line line2" id="introLine2">CREATIVE!</div>
-      <div class="intro-line line3" id="introLine3"><span class="outline-word">AND</span> COOL!</div>
-    </div>
-
-    <!-- 右侧线框三角形装饰 -->
-    <div class="intro-triangle" id="introTriangle">
-      <svg viewBox="0 0 200 240" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M100 10 L190 220 L10 220 Z" stroke="rgba(255,255,255,0.6)" stroke-width="1.5"/>
-        <path d="M100 10 L100 220" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
-        <path d="M100 10 L55 220" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
-        <path d="M100 10 L145 220" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
-        <path d="M55 115 L145 115" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
-        <path d="M77 167 L123 167" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
-        <circle class="tri-dot dot1" cx="145" cy="40" r="5" fill="#ff6b00"/>
-        <circle class="tri-dot dot2" cx="120" cy="80" r="4" fill="#ff00ff"/>
-        <circle class="tri-dot dot3" cx="155" cy="95" r="4" fill="#0066ff"/>
-        <circle class="tri-dot dot4" cx="60" cy="180" r="5" fill="#ff0000"/>
-        <circle class="tri-dot dot5" cx="170" cy="210" r="4" fill="#ffff00"/>
+  <div class="intro-deco" aria-hidden="true">
+    <div class="ring-wrap">
+      <svg class="ring-svg ring-outer" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle class="r-outer" cx="200" cy="200" r="192"/>
       </svg>
     </div>
+    <div class="ring-wrap">
+      <svg class="ring-svg ring-inner" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle class="r-inner" cx="200" cy="200" r="170"/>
+      </svg>
+    </div>
+
+    <span class="deco-corner tl"></span>
+    <span class="deco-corner tr"></span>
+    <span class="deco-corner bl"></span>
+    <span class="deco-corner br"></span>
+
+    <div class="deco-rule top"></div>
+    <div class="deco-rule bottom"></div>
+
+    <div class="deco-ruler left"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="deco-ruler right"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+
+    <span class="deco-dot" style="left:13%;top:22%;width:4px;height:4px;background:#ff6b9d;box-shadow:0 0 12px rgba(255,107,157,.85)"></span>
+    <span class="deco-dot" style="left:24%;top:74%;width:3px;height:3px;background:#ffa9c4;box-shadow:0 0 10px rgba(255,169,196,.8)"></span>
+    <span class="deco-dot" style="left:8%;top:50%;width:3px;height:3px;background:#ffb84d;box-shadow:0 0 10px rgba(255,184,77,.8)"></span>
+    <span class="deco-dot" style="left:82%;top:17%;width:3px;height:3px;background:#ff6b9d;box-shadow:0 0 10px rgba(255,107,157,.8)"></span>
+    <span class="deco-dot" style="left:90%;top:58%;width:4px;height:4px;background:#ffa9c4;box-shadow:0 0 12px rgba(255,169,196,.85)"></span>
+    <span class="deco-dot" style="left:72%;top:84%;width:3px;height:3px;background:#ff6b9d;box-shadow:0 0 10px rgba(255,107,157,.8)"></span>
+    <span class="deco-dot" style="left:34%;top:12%;width:3px;height:3px;background:#ffb84d;box-shadow:0 0 10px rgba(255,184,77,.8)"></span>
+    <span class="deco-dot" style="left:46%;top:90%;width:3px;height:3px;background:#ffa9c4;box-shadow:0 0 10px rgba(255,169,196,.8)"></span>
+    <span class="deco-dot minor" style="left:88%;top:34%;width:3px;height:3px;background:#ff6b9d;box-shadow:0 0 9px rgba(255,107,157,.7)"></span>
+    <span class="deco-dot minor" style="left:16%;top:88%;width:3px;height:3px;background:#ffa9c4;box-shadow:0 0 9px rgba(255,169,196,.7)"></span>
+    <span class="deco-dot minor" style="left:62%;top:8%;width:3px;height:3px;background:#ffb84d;box-shadow:0 0 9px rgba(255,184,77,.7)"></span>
+    <span class="deco-dot minor" style="left:6%;top:12%;width:3px;height:3px;background:#ff6b9d;box-shadow:0 0 9px rgba(255,107,157,.7)"></span>
   </div>
 
-  <!-- 底部：告示牌 + 小心地滑 -->
-  <div class="intro-bottom" id="introBottom">
-    <div class="intro-sign" id="introSign">
-      <svg viewBox="0 0 60 70" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- 告示牌杆子 -->
-        <rect x="27" y="45" width="6" height="22" rx="1" fill="rgba(255,255,255,0.4)"/>
-        <!-- 告示牌主体（黄色警告牌） -->
-        <path d="M30 5 L55 42 L5 42 Z" fill="#ffcc00" stroke="rgba(255,255,255,0.8)" stroke-width="2"/>
-        <!-- 感叹号 -->
-        <rect x="27.5" y="18" width="5" height="14" rx="1" fill="#1a1a1a"/>
-        <circle cx="30" cy="37" r="3" fill="#1a1a1a"/>
-      </svg>
+  <div class="intro-core" id="introCore">
+    <span class="intro-mark" id="introMark">
+      <img class="intro-mark-img" src="images/avatar.jpg" alt="">
+      <i class="intro-mark-ring" id="introMarkRing"></i>
+    </span>
+
+    <div class="intro-sub-wrap">
+      <span class="intro-sub-diamond"></span>
+      <span class="intro-subtitle" id="introSubtitle">BiliBili剑修哥 · 一帧一江湖</span>
+      <span class="intro-sub-diamond"></span>
     </div>
-    <div class="intro-click-hint" id="introClickHint">点 击 任 意 处 进 入</div>
-    <div class="intro-scroll-text">SCROLL CAREFULLY, IT'S SMOOTH</div>
-    <div class="intro-scroll-cn">小 · 心 · 地 · 滑</div>
+
+    <div class="intro-logo-rule" id="introLogoRule"></div>
   </div>
 </div>
+
+<script>
+// 兜底：GSAP 没加载成功时不要卡在黑屏
+setTimeout(function () {
+  if (!window.gsap) {
+    var o = document.getElementById('introOverlay');
+    if (o) o.parentNode.removeChild(o);
+  }
+}, 1500);
+</script>
 
 <!-- 壁纸背景层 -->
 <div class="wallpaper-bg" id="wallpaperBg"></div>
@@ -2403,14 +2492,6 @@ button, .btn, .nav-login-btn, .submit-btn {
     <h3 class="download-modal-title">选择下载方式</h3>
     <p class="download-modal-subtitle">蓝盾下载 · Radmin LAN 远程局域网工具</p>
     <div class="download-options">
-      <a href="files/landun.zip" class="download-option" download onclick="hideDownloadModal()">
-        <div class="download-option-icon slow">🐢</div>
-        <div class="download-option-info">
-          <div class="download-option-name">直联下载</div>
-          <div class="download-option-desc">外国服务器，国内下载速度较慢，适合海外用户</div>
-        </div>
-        <span class="download-option-badge slow">较慢</span>
-      </a>
       <a href="https://wwbby.lanzoub.com/irAlz44hl17a" target="_blank" rel="noopener noreferrer" class="download-option fast" onclick="hideDownloadModal()">
         <div class="download-option-icon fast">⚡</div>
         <div class="download-option-info">
@@ -2419,9 +2500,17 @@ button, .btn, .nav-login-btn, .submit-btn {
         </div>
         <span class="download-option-badge fast">推荐</span>
       </a>
+      <a href="https://wwbby.lanzoub.com/irAlz44hl17a" target="_blank" rel="noopener noreferrer" class="download-option slow" onclick="hideDownloadModal()">
+        <div class="download-option-icon slow">📦</div>
+        <div class="download-option-info">
+          <div class="download-option-name">备用线路</div>
+          <div class="download-option-desc">与上方同一份文件，入口失效时可从首页重新进入</div>
+        </div>
+        <span class="download-option-badge slow">备用</span>
+      </a>
     </div>
     <div class="download-modal-tip">
-      💡 国内用户推荐使用「蓝奏云下载」，速度更快更稳定。如蓝奏云链接失效，请使用直联下载。
+      💡 推荐使用「蓝奏云下载」，速度更快更稳定。如蓝奏云链接失效，请用夸克网盘备用线路。
     </div>
   </div>
 </div>
@@ -2443,13 +2532,14 @@ button, .btn, .nav-login-btn, .submit-btn {
   <ul class="nav-menu">
     <li><a href="#home">首页</a></li>
     <li><a href="#videos">视频</a></li>
-    <li><a href="/Downloads">下载</a></li>
-    <li><a href="/rz">日志</a></li>
-    <li><a href="/lyb">留言板</a></li>
-    <li><a href="/yx" style="color:#ff6b9d;">🎮 游戏</a></li>
-    <li><a href="/wallpaper">壁纸</a></li>
-    <li><a href="/ds">赞赏</a></li>
-    <li><a href="/jr" style="color:#0099FF;">加入官方群</a></li>
+    <!-- 统一用 .html 相对路径，GitHub Pages / Netlify / 宝塔等纯静态托管都能直接打开 -->
+    <li><a href="Downloads/index.html">下载</a></li>
+    <li><a href="rz.html">日志</a></li>
+    <li><a href="lyb.html">留言板</a></li>
+    <li><a href="yx.html" style="color:#ff6b9d;">🎮 游戏</a></li>
+    <li><a href="wallpaper.html">壁纸</a></li>
+    <li><a href="ds.html">赞赏</a></li>
+    <li><a href="jr.html" style="color:#0099FF;">加入官方群</a></li>
     <li><a href="https://space.bilibili.com/36518358" target="_blank" rel="noopener noreferrer" class="nav-bilibili">B站</a></li>
   </ul>
   <div class="nav-time" id="navTime">
@@ -2500,7 +2590,7 @@ button, .btn, .nav-login-btn, .submit-btn {
 
           <div class="profile-stat">
 
-            <div class="profile-stat-num" id="statFans">365</div>
+            <div class="profile-stat-num" id="statFans">393</div>
 
             <div class="profile-stat-label">粉丝</div>
 
@@ -2508,7 +2598,7 @@ button, .btn, .nav-login-btn, .submit-btn {
 
           <div class="profile-stat">
 
-            <div class="profile-stat-num">412</div>
+            <div class="profile-stat-num">442</div>
 
             <div class="profile-stat-label">关注</div>
 
@@ -2516,7 +2606,7 @@ button, .btn, .nav-login-btn, .submit-btn {
 
           <div class="profile-stat">
 
-            <div class="profile-stat-num">1201</div>
+            <div class="profile-stat-num">1356</div>
 
             <div class="profile-stat-label">获赞</div>
 
@@ -2524,7 +2614,7 @@ button, .btn, .nav-login-btn, .submit-btn {
 
           <div class="profile-stat">
 
-            <div class="profile-stat-num">12</div>
+            <div class="profile-stat-num">15</div>
 
             <div class="profile-stat-label">投稿</div>
 
@@ -2540,7 +2630,7 @@ button, .btn, .nav-login-btn, .submit-btn {
 
           </a>
 
-          <a href="/jr" class="social-btn qq" title="QQ群">
+          <a href="jr.html" class="social-btn qq" title="QQ群">
 
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
 
@@ -2552,7 +2642,7 @@ button, .btn, .nav-login-btn, .submit-btn {
 
           </a>
 
-          <a href="/Downloads" class="social-btn" title="下载">
+          <a href="Downloads/index.html" class="social-btn" title="下载">
 
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
 
@@ -2572,13 +2662,13 @@ button, .btn, .nav-login-btn, .submit-btn {
 
       <div class="group-card-title">官方粉丝群</div>
 
-      <img src="images/group-qrcode.jpg" alt="QQ群二维码" class="group-qrcode-mini">
+      <img src="images/group-qrcode.jpg" alt="QQ群二维码" class="group-qrcode-mini" loading="lazy" decoding="async">
 
       <div class="group-number-mini">1003572258</div>
 
       <div class="group-name-mini">留璃丨剑修支援群</div>
 
-      <a href="/jr" class="group-join-btn">一键加群 →</a>
+      <a href="jr.html" class="group-join-btn">一键加群 →</a>
 
     </div>
 
@@ -2606,7 +2696,7 @@ button, .btn, .nav-login-btn, .submit-btn {
 
       <div class="video-thumb">
 
-        <img src="images/video1.jpg" alt="视频封面">
+        <img src="images/video1.jpg" alt="视频封面" loading="lazy" decoding="async">
 
         <div class="video-thumb-overlay"></div>
 
@@ -2626,7 +2716,7 @@ button, .btn, .nav-login-btn, .submit-btn {
 
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
 
-            19052
+            21040
 
           </span>
 
@@ -2634,7 +2724,7 @@ button, .btn, .nav-login-btn, .submit-btn {
 
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
 
-            443
+            496
 
           </span>
 
@@ -2642,7 +2732,7 @@ button, .btn, .nav-login-btn, .submit-btn {
 
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
 
-            634
+            705
 
           </span>
 
@@ -2658,7 +2748,7 @@ button, .btn, .nav-login-btn, .submit-btn {
 
       <div class="video-thumb">
 
-        <img src="images/video2.jpg" alt="视频封面">
+        <img src="images/video2.jpg" alt="视频封面" loading="lazy" decoding="async">
 
         <div class="video-thumb-overlay"></div>
 
@@ -2678,7 +2768,7 @@ button, .btn, .nav-login-btn, .submit-btn {
 
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
 
-            18665
+            21376
 
           </span>
 
@@ -2686,7 +2776,7 @@ button, .btn, .nav-login-btn, .submit-btn {
 
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
 
-            322
+            379
 
           </span>
 
@@ -2694,7 +2784,7 @@ button, .btn, .nav-login-btn, .submit-btn {
 
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
 
-            480
+            561
 
           </span>
 
@@ -2710,7 +2800,7 @@ button, .btn, .nav-login-btn, .submit-btn {
 
       <div class="video-thumb">
 
-        <img src="images/video3.jpg" alt="视频封面">
+        <img src="images/video3.jpg" alt="视频封面" loading="lazy" decoding="async">
 
         <div class="video-thumb-overlay"></div>
 
@@ -2730,7 +2820,7 @@ button, .btn, .nav-login-btn, .submit-btn {
 
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
 
-            3553
+            3911
 
           </span>
 
@@ -2738,7 +2828,7 @@ button, .btn, .nav-login-btn, .submit-btn {
 
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
 
-            55
+            63
 
           </span>
 
@@ -2746,7 +2836,7 @@ button, .btn, .nav-login-btn, .submit-btn {
 
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
 
-            47
+            58
 
           </span>
 
@@ -2793,17 +2883,17 @@ button, .btn, .nav-login-btn, .submit-btn {
   </div>
 
 
-  <!-- 站点统计 -->
+  <!-- 站点统计（纯本地计算，不依赖第三方统计服务） -->
   <div class="site-stats">
     <div class="stat-item">
       <span class="stat-icon">👥</span>
-      <span class="stat-label">本站访客</span>
+      <span class="stat-label">你的访问天数</span>
       <span class="stat-num" id="siteUV">--</span>
     </div>
     <div class="stat-divider"></div>
     <div class="stat-item">
       <span class="stat-icon">👁️</span>
-      <span class="stat-label">总浏览量</span>
+      <span class="stat-label">你的浏览次数</span>
       <span class="stat-num" id="sitePV">--</span>
     </div>
     <div class="stat-divider"></div>
@@ -2833,45 +2923,23 @@ button, .btn, .nav-login-btn, .submit-btn {
     <button class="login-modal-close" onclick="closeLoginModal()">&times;</button>
     <div class="login-icon">👤</div>
     <h3 class="login-title" id="loginTitle">登录</h3>
-    <p class="login-subtitle">登录后可同步壁纸偏好与浏览记录</p>
-    <!-- 登录方式切换 -->
-    <div class="login-tabs">
-      <button class="login-tab active" data-tab="password" onclick="switchLoginTab('password')">密码登录</button>
-      <button class="login-tab" data-tab="code" onclick="switchLoginTab('code')">验证码登录</button>
-    </div>
-    <!-- 密码登录 -->
-    <form class="login-form" id="passwordLoginForm" onsubmit="handleLogin(event)">
+    <p class="login-subtitle">登录后留言会显示「登录用户」标识</p>
+    <form class="login-form" id="passwordLoginForm" onsubmit="handleLogin(event)" autocomplete="on">
       <div class="login-field">
-        <label>邮箱</label>
-        <input type="email" id="loginEmail" placeholder="请输入邮箱" required>
+        <label for="loginEmail">QQ 邮箱</label>
+        <input type="email" id="loginEmail" placeholder="如 123456@qq.com" autocomplete="username" required>
       </div>
       <div class="login-field">
-        <label>密码</label>
-        <input type="password" id="loginPassword" placeholder="请输入密码" required>
+        <label for="loginPassword">密码</label>
+        <input type="password" id="loginPassword" placeholder="至少 8 位" autocomplete="current-password" required>
       </div>
       <div class="login-error" id="loginError"></div>
       <button type="submit" class="login-submit">登录</button>
     </form>
-    <!-- 验证码登录 -->
-    <form class="login-form" id="codeLoginForm" style="display:none" onsubmit="handleCodeLogin(event)">
-      <div class="login-field">
-        <label>邮箱</label>
-        <input type="email" id="codeEmail" placeholder="请输入邮箱" required>
-      </div>
-      <div class="login-field">
-        <label>验证码</label>
-        <div class="code-input-row">
-          <input type="text" id="codeInput" placeholder="6位验证码" maxlength="6" required>
-          <button type="button" class="send-code-btn" id="sendCodeBtn" onclick="sendVerifyCode()">发送验证码</button>
-        </div>
-      </div>
-      <div class="login-error" id="codeError"></div>
-      <button type="submit" class="login-submit">登录 / 注册</button>
-    </form>
     <div class="login-switch" id="loginSwitch">
       还没有账号？<a href="javascript:;" onclick="switchLoginMode('register')">立即注册</a>
     </div>
-    <div class="login-tip">默认管理员：admin@jianxiu.icu / admin123</div>
+    <div class="login-tip">密码在本机以 PBKDF2 哈希保存，不会上传到任何服务器</div>
   </div>
 </div>
 <div id="rewardModal" class="reward-modal-overlay" onclick="closeRewardModal(event)">
@@ -2880,7 +2948,7 @@ button, .btn, .nav-login-btn, .submit-btn {
     <div class="reward-modal-title">感谢赞赏</div>
     <div class="reward-modal-amount" id="rewardAmount">赞赏金额：10 元</div>
     <div class="reward-qrcode">
-      <img src="images/reward.jpg" alt="微信收款码">
+      <img src="images/reward.jpg" alt="微信收款码" loading="lazy" decoding="async">
     </div>
     <div class="reward-modal-tip">请使用微信扫码支付</div>
   </div>
@@ -2937,250 +3005,290 @@ button, .btn, .nav-login-btn, .submit-btn {
   })();
 
   // ========== 深色模式切换 ==========
+  // Edge 适配：隐身模式下访问 localStorage 会抛 SecurityError，
+  // 主题读写全部包一层，读失败就当浅色，写失败只是不记忆，不影响翻页。
+  function storeGet(k) {
+    try { return localStorage.getItem(k); } catch (e) { return null; }
+  }
+  function storeSet(k, v) {
+    try { localStorage.setItem(k, v); } catch (e) {}
+  }
   function getTheme() {
-    return localStorage.getItem('jx_theme') || 'light';
+    // 首次加载跟随系统（Edge 默认浅色，系统深色时自动深色）
+    var saved = storeGet('jx_theme');
+    if (saved) return saved;
+    try {
+      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) return 'dark';
+    } catch (e) {}
+    return 'light';
   }
   function applyTheme(theme) {
     document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('jx_theme', theme);
-    document.getElementById('themeToggle').textContent = theme === 'dark' ? '☀️' : '🌙';
+    storeSet('jx_theme', theme);
+    var btn = document.getElementById('themeToggle');
+    if (btn) btn.textContent = theme === 'dark' ? '☀️' : '🌙';
   }
   function toggleTheme() {
     const current = getTheme();
     applyTheme(current === 'dark' ? 'light' : 'dark');
   }
-  // 初始化主题
-  applyTheme(getTheme());
-
-// ===== EmailJS 配置（注册后填入你的ID） =====
-// 注册地址：https://www.emailjs.com/
-// 1. 添加 Email Service（选 Custom SMTP，填QQ邮箱SMTP）
-// 2. 创建 Email Template（模板变量：{{to_email}} {{code}} {{expire}}）
-// 3. 在 Account > API Keys 复制 Public Key
-const EMAILJS_CONFIG = {
-  publicKey: '8uUNLXZyCzbIutmil',
-  serviceId: 'service_pwigo2k',
-  templateId: 'template_r5mdntb'
-};
-// QQ邮箱SMTP配置（在EmailJS后台填，不是这里）
-// SMTP Host: smtp.qq.com
-// SMTP Port: 465
-// Username: 你的QQ号@qq.com
-// Password: QQ邮箱授权码（不是QQ密码，在QQ邮箱设置>账户里开启SMTP获取）
-
-let currentVerifyCode = '';
-let verifyCodeExpire = 0;
-let codeCountdown = 0;
-
-// ===== 登录功能（前端模拟） =====
-let loginMode = 'login';
-let loginTab = 'password';
-
-function switchLoginTab(tab) {
-  loginTab = tab;
-  document.querySelectorAll('.login-tab').forEach(function(t) {
-    t.classList.toggle('active', t.dataset.tab === tab);
-  });
-  document.getElementById('passwordLoginForm').style.display = tab === 'password' ? '' : 'none';
-  document.getElementById('codeLoginForm').style.display = tab === 'code' ? '' : 'none';
-  document.getElementById('loginSwitch').style.display = tab === 'password' ? '' : 'none';
-  document.getElementById('loginError').textContent = '';
-  document.getElementById('codeError').textContent = '';
-}
-
-function sendVerifyCode() {
-  const email = document.getElementById('codeEmail').value.trim();
-  const errEl = document.getElementById('codeError');
-  const btn = document.getElementById('sendCodeBtn');
-  errEl.style.color = '#e0527f';
-  if (!email) { errEl.textContent = '请先输入邮箱'; return; }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { errEl.textContent = '请输入正确的邮箱地址'; return; }
-  if (EMAILJS_CONFIG.publicKey === 'YOUR_PUBLIC_KEY') {
-    errEl.textContent = '邮件服务未配置，请先在代码里填入EmailJS的ID';
-    return;
-  }
-  // 生成6位验证码
-  currentVerifyCode = String(Math.floor(100000 + Math.random() * 900000));
-  verifyCodeExpire = Date.now() + 5 * 60 * 1000; // 5分钟有效
-  // 发送邮件
-  btn.disabled = true;
-  btn.textContent = '发送中...';
-  const templateParams = {
-    to_email: email,
-    code: currentVerifyCode,
-    expire: '5分钟',
-    from_name: '剑修哥'
-  };
-  // 初始化EmailJS
-  if (window.emailjs) {
-    window.emailjs.init({ publicKey: EMAILJS_CONFIG.publicKey });
-    window.emailjs.send(EMAILJS_CONFIG.serviceId, EMAILJS_CONFIG.templateId, templateParams)
-      .then(function() {
-        errEl.style.color = '#4ade80';
-        errEl.textContent = '验证码已发送，请查收邮箱（可能在垃圾箱）';
-        startCodeCountdown();
-      })
-      .catch(function(err) {
-        errEl.textContent = '发送失败：' + (err.text || JSON.stringify(err));
-        btn.disabled = false;
-        btn.textContent = '发送验证码';
-      });
+  // 初始化主题（DOM 就绪后再调用，避免 themeToggle 还没解析出来）
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { applyTheme(getTheme()); });
   } else {
-    // SDK未加载时的降级：控制台输出验证码（开发调试用）
-    console.log('【调试模式】验证码：', currentVerifyCode);
-    errEl.style.color = '#4ade80';
-    errEl.textContent = '调试模式：验证码已在控制台输出（F12查看）';
-    startCodeCountdown();
+    applyTheme(getTheme());
   }
-}
-
-function startCodeCountdown() {
-  const btn = document.getElementById('sendCodeBtn');
-  codeCountdown = 60;
-  btn.disabled = true;
-  var timer = setInterval(function() {
-    codeCountdown--;
-    if (codeCountdown <= 0) {
-      clearInterval(timer);
-      btn.disabled = false;
-      btn.textContent = '发送验证码';
-    } else {
-      btn.textContent = codeCountdown + 's后重发';
-    }
-  }, 1000);
-}
-
-function handleCodeLogin(e) {
-  e.preventDefault();
-  const email = document.getElementById('codeEmail').value.trim();
-  const code = document.getElementById('codeInput').value.trim();
-  const errEl = document.getElementById('codeError');
-  errEl.style.color = '#e0527f';
-  if (!email || !code) { errEl.textContent = '请填写邮箱和验证码'; return; }
-  if (Date.now() > verifyCodeExpire) { errEl.textContent = '验证码已过期，请重新发送'; return; }
-  if (code !== currentVerifyCode) { errEl.textContent = '验证码错误'; return; }
-  // 验证成功，自动注册/登录
+  // 跟随系统主题变化（Edge 会随 Windows 主题切换发事件）
   try {
-    let users = JSON.parse(localStorage.getItem('jx_users') || '{}');
-    if (!users['admin@jianxiu.icu']) {
-      users['admin@jianxiu.icu'] = { password: 'admin123', role: 'admin' };
+    if (window.matchMedia) {
+      var mq = window.matchMedia('(prefers-color-scheme: dark)');
+      var onScheme = function (e) {
+        if (!storeGet('jx_theme')) applyTheme(e.matches ? 'dark' : 'light');
+      };
+      if (mq.addEventListener) mq.addEventListener('change', onScheme);
+      else if (mq.addListener) mq.addListener(onScheme);
     }
-    if (!users[email]) {
-      users[email] = { password: '', role: 'user', regTime: Date.now() };
-    }
-    localStorage.setItem('jx_users', JSON.stringify(users));
-    localStorage.setItem('jx_current_user', JSON.stringify({ email: email, role: users[email].role, loginTime: Date.now() }));
-    closeLoginModal();
-    updateNavAuth();
-    showLoginToast('登录成功，欢迎 ' + email);
-    currentVerifyCode = '';
-  } catch(err) { errEl.textContent = '登录失败，请重试'; }
+  } catch (e) {}
+
+// ============================================================
+// 登录（本机账号体系）
+// ------------------------------------------------------------
+// 原实现的问题：
+//   1. 拉了一份 50KB 的 EmailJS，但 publicKey 判断写的是 'YOUR_PUBLIC_KEY'，
+//      与实际值永远不相等 => 验证码要么把 ID 硬编码在页面里、要么直接落到
+//      console.log「调试模式」，等于没有验证。
+//   2. 密码明文存 localStorage，还在页面底部印着 admin123。
+// 现在的做法：
+//   * 只用 QQ 邮箱 + 密码登录，密码经 PBKDF2-SHA256(10 万轮 + 随机盐) 存哈希。
+//   * 登录状态只是本机标记，用于给留言板打「登录用户」角标 —— 它不是鉴权，
+//     真正的数据权限在 Supabase 的 RLS（见 SQL/supabase-rls.sql）。
+// ============================================================
+let loginMode = 'login';
+
+const USER_DB_KEY = 'jx_users';
+const SESSION_KEY = 'jx_current_user';
+const PBKDF2_ROUNDS = 100000;
+
+function b64FromBytes(bytes) {
+  let s = '';
+  for (let i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+  return btoa(s);
 }
+function bytesFromB64(b64) {
+  const s = atob(b64);
+  const out = new Uint8Array(s.length);
+  for (let i = 0; i < s.length; i++) out[i] = s.charCodeAt(i);
+  return out;
+}
+
+// Edge 适配：crypto.subtle 只在安全上下文（https / localhost / 127.0.0.1）可用。
+// 用 file:// 直接双击打开时它是 undefined，这里给出明确提示而不是抛 TypeError。
+function hasWebCrypto() {
+  return !!(window.crypto && crypto.subtle && typeof crypto.subtle.deriveBits === 'function');
+}
+function secureContextHint() {
+  return '当前地址不能使用浏览器加密接口（需要 https 或 localhost）。请用 http://localhost 打开，或部署到 https 站点。';
+}
+
+async function derivePwd(password, saltBytes) {
+  if (!hasWebCrypto()) throw new Error(secureContextHint());
+  const enc = new TextEncoder();
+  const key = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits(
+    { name: 'PBKDF2', salt: saltBytes, iterations: PBKDF2_ROUNDS, hash: 'SHA-256' },
+    key, 256
+  );
+  return b64FromBytes(new Uint8Array(bits));
+}
+
+async function hashNewPassword(password) {
+  if (!hasWebCrypto()) throw new Error(secureContextHint());
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  return { salt: b64FromBytes(salt), hash: await derivePwd(password, salt) };
+}
+
+function safeEqual(a, b) {
+  if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+}
+
+function loadUsers() {
+  try { return JSON.parse(localStorage.getItem(USER_DB_KEY) || '{}') || {}; } catch (e) { return {}; }
+}
+function saveUsers(users) {
+  try { localStorage.setItem(USER_DB_KEY, JSON.stringify(users)); } catch (e) {}
+}
+
+// QQ 邮箱 / QQ号@qq.com / 本站管理员邮箱
+function isValidEmail(email) {
+  if (email === 'admin@jianxiu.icu') return true;
+  return /^[0-9]{5,12}@qq\.com$/i.test(email);
+}
+
 function showLoginModal() {
-  document.getElementById('loginModal').classList.add('show');
-  document.getElementById('loginError').textContent = '';
+  const modal = document.getElementById('loginModal');
+  if (modal) modal.classList.add('show');
+  const err = document.getElementById('loginError');
+  if (err) err.textContent = '';
+  switchLoginMode('login');
 }
+
 function closeLoginModal(e) {
   if (e && e.target !== e.currentTarget) return;
-  document.getElementById('loginModal').classList.remove('show');
+  const modal = document.getElementById('loginModal');
+  if (modal) modal.classList.remove('show');
 }
+
 function switchLoginMode(mode) {
   loginMode = mode;
-  document.getElementById('loginTitle').textContent = mode === 'login' ? '登录' : '注册';
-  document.querySelector('.login-submit').textContent = mode === 'login' ? '登录' : '注册';
-  document.querySelector('.login-switch').innerHTML = mode === 'login'
+  const title = document.getElementById('loginTitle');
+  const submit = document.querySelector('.login-submit');
+  const sw = document.getElementById('loginSwitch');
+  if (title) title.textContent = mode === 'login' ? '登录' : '注册';
+  if (submit) submit.textContent = mode === 'login' ? '登录' : '注册';
+  if (sw) sw.innerHTML = mode === 'login'
     ? '还没有账号？<a href="javascript:;" onclick="switchLoginMode(\'register\')">立即注册</a>'
     : '已有账号？<a href="javascript:;" onclick="switchLoginMode(\'login\')">去登录</a>';
-  document.getElementById('loginError').textContent = '';
+  const err = document.getElementById('loginError');
+  if (err) err.textContent = '';
 }
-function handleLogin(e) {
+
+async function handleLogin(e) {
   e.preventDefault();
-  const email = document.getElementById('loginEmail').value.trim();
-  const password = document.getElementById('loginPassword').value;
+  const emailEl = document.getElementById('loginEmail');
+  const pwdEl = document.getElementById('loginPassword');
   const errEl = document.getElementById('loginError');
+  const submitEl = document.querySelector('.login-submit');
+  const email = (emailEl.value || '').trim().toLowerCase();
+  const password = pwdEl.value || '';
+
   errEl.style.color = '#e0527f';
   if (!email || !password) { errEl.textContent = '请填写邮箱和密码'; return; }
-  if (email !== 'admin@jianxiu.icu' && !/^\\d+@qq\\.com$/.test(email)) {
-    errEl.textContent = '仅限QQ邮箱登录（如123456@qq.com）'; return;
-  }
+  if (!isValidEmail(email)) { errEl.textContent = '仅支持 QQ 邮箱（如 123456@qq.com）'; return; }
+  if (password.length < 8) { errEl.textContent = '密码至少 8 位'; return; }
+
+  submitEl.disabled = true;
+  submitEl.textContent = loginMode === 'login' ? '登录中...' : '处理中...';
   try {
-    let users = JSON.parse(localStorage.getItem('jx_users') || '{}');
-    if (!users['admin@jianxiu.icu']) {
-      users['admin@jianxiu.icu'] = { password: 'admin123', role: 'admin' };
-      localStorage.setItem('jx_users', JSON.stringify(users));
-    }
+    const users = loadUsers();
+
     if (loginMode === 'register') {
-      if (users[email]) { errEl.textContent = '该邮箱已注册'; return; }
-      users[email] = { password: password, role: 'user', regTime: Date.now() };
-      localStorage.setItem('jx_users', JSON.stringify(users));
+      if (users[email]) { errEl.textContent = '该邮箱已注册，请直接登录'; return; }
+      const rec = await hashNewPassword(password);
+      users[email] = { salt: rec.salt, hash: rec.hash, role: email === 'admin@jianxiu.icu' ? 'admin' : 'user', regTime: Date.now() };
+      saveUsers(users);
       errEl.style.color = '#4ade80';
-      errEl.textContent = '注册成功，请登录';
-      setTimeout(function() { switchLoginMode('login'); }, 800);
+      errEl.textContent = '注册成功，已自动登录';
+      finishLogin(email, users[email].role);
       return;
     }
+
     const user = users[email];
-    if (!user || user.password !== password) { errEl.textContent = '邮箱或密码错误'; return; }
-    localStorage.setItem('jx_current_user', JSON.stringify({ email: email, role: user.role, loginTime: Date.now() }));
-    closeLoginModal();
-    updateNavAuth();
-    showLoginToast('登录成功，欢迎 ' + email);
-  } catch(err) { errEl.textContent = '登录失败，请重试'; }
+    if (!user || !user.salt || !user.hash) { errEl.textContent = '邮箱或密码错误'; return; }
+    const input = await derivePwd(password, bytesFromB64(user.salt));
+    if (!safeEqual(input, user.hash)) { errEl.textContent = '邮箱或密码错误'; return; }
+    finishLogin(email, user.role || 'user');
+  } catch (err) {
+    errEl.textContent = '登录失败：' + (err.message || '浏览器不支持加密，请换新版 Edge');
+  } finally {
+    submitEl.disabled = false;
+    submitEl.textContent = loginMode === 'login' ? '登录' : '注册';
+  }
 }
+
+function finishLogin(email, role) {
+  try {
+    localStorage.setItem(SESSION_KEY, JSON.stringify({
+      email: email,
+      role: role || 'user',
+      loginTime: Date.now()
+    }));
+  } catch (e) {}
+  const pwdEl = document.getElementById('loginPassword');
+  if (pwdEl) pwdEl.value = '';
+  closeLoginModal();
+  updateNavAuth();
+  showLoginToast('登录成功，欢迎 ' + email);
+}
+
 function logout() {
-  localStorage.removeItem('jx_current_user');
+  try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
   updateNavAuth();
   showLoginToast('已退出登录');
 }
+
 function updateNavAuth() {
   const navAuth = document.getElementById('navAuth');
   if (!navAuth) return;
   let user = null;
-  try { user = JSON.parse(localStorage.getItem('jx_current_user')); } catch(e) {}
-  if (user) {
-    const initial = user.email.charAt(0).toUpperCase();
-    navAuth.innerHTML = '<div class="nav-user-info" onclick="logout()" title="点击退出登录">'
-      + '<div class="nav-user-avatar">' + initial + '</div>'
-      + '<span class="nav-user-email">' + user.email + '</span>'
-      + '<span class="nav-logout">退出</span></div>';
+  try { user = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); } catch (e) {}
+  navAuth.textContent = '';
+  if (user && user.email) {
+    const box = document.createElement('div');
+    box.className = 'nav-user-info';
+    box.title = '点击退出登录';
+    box.addEventListener('click', logout);
+
+    const av = document.createElement('div');
+    av.className = 'nav-user-avatar';
+    av.textContent = String(user.email).charAt(0).toUpperCase();
+
+    const em = document.createElement('span');
+    em.className = 'nav-user-email';
+    em.textContent = user.email;
+
+    const out = document.createElement('span');
+    out.className = 'nav-logout';
+    out.textContent = '退出';
+
+    box.appendChild(av);
+    box.appendChild(em);
+    box.appendChild(out);
+    navAuth.appendChild(box);
   } else {
-    navAuth.innerHTML = '<button class="nav-login-btn" onclick="showLoginModal()">登录</button>';
+    const btn = document.createElement('button');
+    btn.className = 'nav-login-btn';
+    btn.textContent = '登录';
+    btn.addEventListener('click', showLoginModal);
+    navAuth.appendChild(btn);
   }
 }
+
 function showLoginToast(msg) {
   let t = document.getElementById('loginToast');
   if (!t) {
     t = document.createElement('div');
     t.id = 'loginToast';
-    t.style.cssText = 'position:fixed;top:80px;left:50%;transform:translateX(-50%);background:rgba(58,63,92,0.9);color:white;padding:10px 24px;border-radius:20px;font-size:14px;z-index:10001;transition:opacity 0.3s;';
+    t.style.cssText = 'position:fixed;top:80px;left:50%;transform:translateX(-50%);background:rgba(58,63,92,0.9);color:white;padding:10px 24px;border-radius:20px;font-size:14px;z-index:10001;transition:opacity 0.3s;pointer-events:none;';
     document.body.appendChild(t);
   }
   t.textContent = msg;
   t.style.opacity = '1';
-  setTimeout(function() { t.style.opacity = '0'; }, 2000);
+  setTimeout(function () { t.style.opacity = '0'; }, 2000);
 }
+
+// 旧版本把密码明文存在 jx_users 里，顺手清掉不安全记录（保留新格式）
+(function migrateLegacyUsers() {
+  try {
+    const users = loadUsers();
+    let changed = false;
+    Object.keys(users).forEach(function (k) {
+      const u = users[k];
+      if (u && typeof u.password !== 'undefined') {
+        // 明文密码无法无损迁移成哈希（不知道原文长度校验），直接移除该账号要求重注册
+        delete users[k];
+        changed = true;
+      }
+      if (k === 'admin@jianxiu.icu' && !users[k]) { changed = true; }
+    });
+    if (changed) saveUsers(users);
+  } catch (e) {}
+})();
+
 document.addEventListener('DOMContentLoaded', updateNavAuth);
 
-
-// ===== 开场动画（jiejoe 风格：点击才进入） =====
-(function() {
-  const overlay = document.getElementById('introOverlay');
-  if (!overlay) return;
-
-  let introDone = false;
-  function hideOverlay() {
-    if (introDone) return;
-    introDone = true;
-    overlay.classList.add('hide');
-    setTimeout(function() { overlay.style.display = 'none'; }, 700);
-  }
-
-  // 点击任意处进入
-  overlay.addEventListener('click', hideOverlay);
-  // 按任意键也可以进入
-  document.addEventListener('keydown', function(e) {
-    if (!introDone) hideOverlay();
-  });
-})();
 
 // ===== 背景时间 =====
 (function() {
@@ -3254,15 +3362,17 @@ document.addEventListener('DOMContentLoaded', updateNavAuth);
 })();
 
 
-// ===== 浏览人数（不蒜子 + localStorage备用） =====
+// ===== 浏览统计（纯本地，不依赖不蒜子等第三方服务） =====
+// 不蒜子 busuanzi.ibruce.info 长期不稳定，且和本地计数会出现两套互相打架的数字，
+// 这里只保留本地计数，口径改成"你自己"的次数/天数，避免误导访客。
 (function() {
-  // localStorage 本地计数（不蒜子加载失败时备用）
   try {
     let pv = parseInt(localStorage.getItem('jx_pv') || '0', 10);
     pv += 1;
     localStorage.setItem('jx_pv', String(pv));
     const pvEl = document.getElementById('sitePV');
-    if (pvEl) pvEl.textContent = pv;
+    if (pvEl) pvEl.textContent = pv.toLocaleString();
+
     // UV：同一天只算一次
     const today = new Date().toDateString();
     const lastVisit = localStorage.getItem('jx_uv_date');
@@ -3273,17 +3383,8 @@ document.addEventListener('DOMContentLoaded', updateNavAuth);
       localStorage.setItem('jx_uv_date', today);
     }
     const uvEl = document.getElementById('siteUV');
-    if (uvEl) uvEl.textContent = uv;
+    if (uvEl) uvEl.textContent = uv.toLocaleString();
   } catch(e) {}
-  // 不蒜子加载后更新为真实数据
-  setTimeout(function() {
-    const bzUV = document.getElementById('busuanzi_value_site_uv');
-    const bzPV = document.getElementById('busuanzi_value_site_pv');
-    const siteUV = document.getElementById('siteUV');
-    const sitePV = document.getElementById('sitePV');
-    if (bzUV && bzUV.textContent && siteUV) siteUV.textContent = bzUV.textContent;
-    if (bzPV && bzPV.textContent && sitePV) sitePV.textContent = bzPV.textContent;
-  }, 3000);
 })();
 
 (function () {
@@ -3319,44 +3420,52 @@ document.addEventListener('DOMContentLoaded', updateNavAuth);
     }
   });
 
+  // 从本地 stats.json 读取 B 站数据（由 GitHub Actions / 手动脚本定时刷新，见 tools/update-stats.js）
+  // 原来那三个公共 CORS 代理（allorigins / corsproxy.io / codetabs）已全部失效，会导致每次首屏白等 15 秒
   async function fetchBilibiliStats() {
-    const mid = '36518358';
-    const apiUrl = `https://api.bilibili.com/x/web-interface/card?mid=${mid}`;
-    const proxies = [
-      `https://api.allorigins.win/raw?url=${encodeURIComponent(apiUrl)}`,
-      `https://corsproxy.io/?url=${encodeURIComponent(apiUrl)}`,
-      `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(apiUrl)}`
-    ];
-    for (const proxyUrl of proxies) {
-      try {
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 5000);
-        const response = await fetch(proxyUrl, { signal: controller.signal });
-        clearTimeout(timeoutId);
-        const data = await response.json();
-        if (data.code === 0 && data.data) {
-          return {
-            fans: data.data.follower,
-            following: data.data.card.attention,
-            likes: data.data.like_num,
-            videos: data.data.archive_count
-          };
-        }
-      } catch (e) {
-        console.warn('代理失败，尝试下一个:', e.message);
-      }
+    try {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 6000);
+      const res = await fetch('stats.json?t=' + Math.floor(Date.now() / 3600000), {
+        signal: controller.signal,
+        cache: 'no-cache'
+      });
+      clearTimeout(timeoutId);
+      if (!res.ok) return null;
+      const data = await res.json();
+      if (!data || (!data.fans && !data.videos)) return null;
+      return {
+        fans: data.fans,
+        following: data.following,
+        likes: data.likes,
+        videos: data.videos,
+        videos_detail: data.videos_detail || null
+      };
+    } catch (e) {
+      console.warn('stats.json 读取失败，使用页面内置默认值:', e.message);
+      return null;
     }
-    return null;
   }
+
+  // Edge 适配：IntersectionObserver 在极老内核 / 某些企业策略下会被禁用，
+  // 这种时候动画不播但内容必须可见，不能把区块永久藏起来。
+  const HAS_IO = typeof IntersectionObserver === 'function';
 
   function initCountUp() {
     const statNumbers = document.querySelectorAll('.stat-number');
+    if (!HAS_IO) {
+      statNumbers.forEach(el => {
+        const t = parseInt(el.dataset.target, 10);
+        if (!isNaN(t)) el.textContent = t.toLocaleString();
+      });
+      return;
+    }
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           const el = entry.target;
           const target = parseInt(el.dataset.target, 10);
-          animateCount(el, target);
+          if (!isNaN(target)) animateCount(el, target);
           observer.unobserve(el);
         }
       });
@@ -3390,6 +3499,11 @@ document.addEventListener('DOMContentLoaded', updateNavAuth);
     const revealElements = document.querySelectorAll(
       '.stats-section, .fan-section, .bili-section, .ad-section, .page-footer'
     );
+    if (!HAS_IO) {
+      // 没有 IntersectionObserver：直接显示，不做滚动渐入
+      revealElements.forEach(el => el.classList.add('reveal', 'visible'));
+      return;
+    }
     revealElements.forEach(el => el.classList.add('reveal'));
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
@@ -3403,11 +3517,18 @@ document.addEventListener('DOMContentLoaded', updateNavAuth);
   }
 
   function initPageLoad() {
+    // Edge 适配：先设 opacity:0 再等 load 淡入，若脚本出错/资源卡住会留下白页。
+    // 这里加兜底，1.5 秒后无论如何都显示出来。
     document.body.style.opacity = '0';
     document.body.style.transition = 'opacity 0.8s ease';
-    window.addEventListener('load', () => {
-      setTimeout(() => { document.body.style.opacity = '1'; }, 100);
-    });
+    var revealed = false;
+    function reveal() {
+      if (revealed) return;
+      revealed = true;
+      document.body.style.opacity = '1';
+    }
+    window.addEventListener('load', () => { setTimeout(reveal, 100); });
+    setTimeout(reveal, 1500);
   }
 
   // ========== 导航栏实时时间 ==========
@@ -3428,12 +3549,14 @@ document.addEventListener('DOMContentLoaded', updateNavAuth);
   }
 
   // ========== 壁纸切换 ==========
+  // 性能：wp4 原图 3840x2160(502KB)、wp5 原图 4032x1745(2.5MB)，换成 1600px 版本(172KB/116KB)
+  // 浏览器的图片解码是同步阻塞主线程的，4K 壁纸就是 Edge 上首屏"卡一下"的主因之一
   const WALLPAPERS = [
     { id: 1, desktop: 'images/wallpapers/wp1-desktop.jpg', mobile: 'images/wallpapers/wp1-mobile.jpg' },
     { id: 2, desktop: 'images/wallpapers/wp2-desktop.jpg', mobile: 'images/wallpapers/wp2-mobile.jpg' },
     { id: 3, desktop: 'images/wallpapers/wp3-desktop.jpg', mobile: 'images/wallpapers/wp3-mobile.jpg' },
-    { id: 4, desktop: 'images/wallpapers/wp4-desktop.jpg', mobile: 'images/wallpapers/wp4-mobile.jpg' },
-    { id: 5, desktop: 'images/wallpapers/wp5-desktop.jpg', mobile: 'images/wallpapers/wp5-mobile.jpg' }
+    { id: 4, desktop: 'images/wallpapers/wp4-1600.jpg', mobile: 'images/wallpapers/wp4-1600.jpg' },
+    { id: 5, desktop: 'images/wallpapers/wp5-1600.jpg', mobile: 'images/wallpapers/wp5-1600.jpg' }
   ];
   let currentWallpaper = 1;
 
@@ -3447,11 +3570,24 @@ document.addEventListener('DOMContentLoaded', updateNavAuth);
     currentWallpaper = id;
     const bg = document.getElementById('wallpaperBg');
     if (bg) {
-      bg.style.opacity = '0';
-      setTimeout(() => {
-        bg.style.backgroundImage = `url('${getWallpaperUrl(id)}')`;
-        bg.style.opacity = '1';
-      }, 300);
+      const url = getWallpaperUrl(id);
+      // 性能：先解码再切换，避免切换瞬间白屏 + 主线程卡顿
+      if (bg.style.backgroundImage.indexOf(url) !== -1) {
+        // 同一张图，只更新按钮状态
+      } else {
+        const img = new Image();
+        img.decoding = 'async';
+        const commit = () => {
+          bg.style.opacity = '0';
+          setTimeout(() => {
+            bg.style.backgroundImage = `url('${url}')`;
+            bg.style.opacity = '1';
+          }, 200);
+        };
+        img.onload = commit;
+        img.onerror = commit;
+        img.src = url;
+      }
     }
     // 更新按钮状态
     document.querySelectorAll('.wallpaper-btn').forEach(btn => {
@@ -3471,20 +3607,55 @@ document.addEventListener('DOMContentLoaded', updateNavAuth);
       saved = Math.floor(Math.random() * WALLPAPERS.length) + 1;
     }
     currentWallpaper = saved;
-    bg.style.backgroundImage = `url('${getWallpaperUrl(saved)}')`;
-    bg.style.opacity = '1';
+
+    function applyWallpaper(url) {
+      // 性能：先 Image() 预解码再挂到 DOM，避免 decoded 在主线程同步解码大图造成掉帧
+      const img = new Image();
+      img.decoding = 'async';
+      img.onload = () => {
+        bg.style.backgroundImage = `url('${url}')`;
+        bg.style.opacity = '1';
+      };
+      img.onerror = () => {
+        bg.style.backgroundImage = `url('${url}')`;
+        bg.style.opacity = '1';
+      };
+      img.src = url;
+    }
+
+    // 首屏壁纸已在 CSS 里直出，这里只处理"用户选过别的图"的情况
+    const initialUrl = getWallpaperUrl(saved);
+    if (saved !== 1) applyWallpaper(initialUrl);
+    else bg.style.opacity = '1';
+
+    // 预热其余壁纸（空闲时段加载，切图时不再卡）
+    function warmup() {
+      WALLPAPERS.forEach(wp => {
+        if (wp.id === saved) return;
+        const im = new Image();
+        im.decoding = 'async';
+        im.src = getWallpaperUrl(wp.id);
+      });
+    }
+    if ('requestIdleCallback' in window) requestIdleCallback(warmup, { timeout: 4000 });
+    else setTimeout(warmup, 2500);
+
     // 更新按钮状态
     document.querySelectorAll('.wallpaper-btn').forEach(btn => {
       btn.classList.toggle('active', parseInt(btn.dataset.wp) === saved);
     });
-    // 窗口大小变化时切换桌面/手机版
+    // 窗口大小变化时切换桌面/手机版（防抖 400ms，且只在跨断点时才切）
     let resizeTimer;
+    let lastMode = window.innerWidth <= 768 ? 'mobile' : 'desktop';
     window.addEventListener('resize', () => {
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(() => {
+        const mode = window.innerWidth <= 768 ? 'mobile' : 'desktop';
+        if (mode === lastMode) return;
+        lastMode = mode;
         const bgEl = document.getElementById('wallpaperBg');
         if (bgEl) bgEl.style.backgroundImage = `url('${getWallpaperUrl(currentWallpaper)}')`;
-      }, 300);
+      }, 400);
     });
   }
 
@@ -3497,12 +3668,27 @@ document.addEventListener('DOMContentLoaded', updateNavAuth);
     let burstPetals = [];
     let trailPetals = [];
     const isMobile = window.innerWidth < 768;
-    const PETAL_COUNT = isMobile ? 8 : 18;
+    const PETAL_COUNT = isMobile ? 7 : 14;
+
+    // ===== 能耗预算：低端机/省电模式/用户减少动效时直接不跑 =====
+    const reduceMotion = window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const weakDevice = isMobile ||
+      (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) ||
+      !!(navigator.connection && navigator.connection.saveData);
+    if (reduceMotion) { canvas.style.display = 'none'; return; }
+    // 低端机：减半花瓣 + 20fps
+    const FPS_TARGET = weakDevice ? 20 : 30;
+    const FRAME_INTERVAL = 1000 / FPS_TARGET;
+
     let animId = null;
-    let mouseX = -100, mouseY = -100;
+    let isRunning = false;
+    let isVisible = !document.hidden;
+    let burstBudget = weakDevice ? 6 : 12;
     let lastTrailTime = 0;
     let lastFrameTime = 0;
-    const FRAME_INTERVAL = 1000 / 30; // 樱花限制30fps，不需要60fps，省一半性能
+    // 页面滚出视口/隐藏时暂停，省 CPU（原实现只在标签页隐藏时暂停）
+    let lastActivity = performance.now();
 
     // 樱花配色（5种粉色）
     const PETAL_COLORS = [
@@ -3668,105 +3854,121 @@ document.addEventListener('DOMContentLoaded', updateNavAuth);
       petals.push(new Petal(false));
     }
 
-    // 鼠标跟随轨迹
-    canvas.addEventListener('mousemove', (e) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-      const now = Date.now();
-      if (now - lastTrailTime > 80) {
-        lastTrailTime = now;
-        const trail = new Petal(false, mouseX, mouseY);
-        trail.vx = (Math.random() - 0.5) * 0.3;
-        trail.vy = Math.random() * 0.3 + 0.1;
-        trail.gravity = 0.01;
-        trail.windStrength = 0.02;
-        trail.drag = 0.97;
-        trail.opacity = 0.6;
-        trail.size = Math.random() * 5 + 3;
-        trail.isTrail = true;
-        trail.life = 1.0;
-        trail.decay = 0.015;
-        trailPetals.push(trail);
-        if (trailPetals.length > 20) trailPetals.shift();
-      }
-    });
+    // 鼠标跟随轨迹（轨迹数量减半，且只在桌面端生效）
+    let lastMouseX = -1, lastMouseY = -1;
+    if (!weakDevice) {
+      canvas.addEventListener('mousemove', (e) => {
+        // 鼠标位移太小直接跳过，避免高频派发
+        const dx = e.clientX - lastMouseX, dy = e.clientY - lastMouseY;
+        if (dx * dx + dy * dy < 64) return;
+        lastMouseX = e.clientX; lastMouseY = e.clientY;
+        const now = performance.now();
+        if (now - lastTrailTime > 120) {
+          lastTrailTime = now;
+          const trail = new Petal(false, e.clientX, e.clientY);
+          trail.vx = (Math.random() - 0.5) * 0.3;
+          trail.vy = Math.random() * 0.3 + 0.1;
+          trail.gravity = 0.01;
+          trail.windStrength = 0.02;
+          trail.drag = 0.97;
+          trail.opacity = 0.6;
+          trail.size = Math.random() * 5 + 3;
+          trail.isTrail = true;
+          trail.life = 1.0;
+          trail.decay = 0.02;
+          trailPetals.push(trail);
+          if (trailPetals.length > 12) trailPetals.shift();
+        }
+      }, { passive: true });
+    }
 
-    // 点击爆发
+    // 点击爆发（带总量上限，防止连点堆出上百个对象）
     canvas.addEventListener('click', (e) => {
-      const burstCount = isMobile ? 8 : 12;
-      for (let i = 0; i < burstCount; i++) {
+      const room = burstBudget * 2 - burstPetals.length;
+      for (let i = 0; i < Math.min(burstBudget, room); i++) {
         burstPetals.push(new Petal(true, e.clientX, e.clientY));
       }
-    });
+    }, { passive: true });
 
     canvas.addEventListener('touchstart', (e) => {
       const touch = e.touches[0];
-      for (let i = 0; i < 8; i++) {
+      if (!touch) return;
+      const room = burstBudget * 2 - burstPetals.length;
+      for (let i = 0; i < Math.min(8, room); i++) {
         burstPetals.push(new Petal(true, touch.clientX, touch.clientY));
       }
-    });
+    }, { passive: true });
 
-    function animate(now) {
-      // 限制30fps
-      if (now - lastFrameTime < FRAME_INTERVAL) {
-        animId = requestAnimationFrame(animate);
-        return;
-      }
+    function step(now) {
+      animId = requestAnimationFrame(step);
+      // 降帧：不够间隔直接丢弃这一帧（不画也不计算）
+      if (now - lastFrameTime < FRAME_INTERVAL) return;
       lastFrameTime = now;
+
+      // 无花瓣可画时清空一次就跳过绘制
+      if (petals.length === 0 && trailPetals.length === 0 && burstPetals.length === 0) return;
 
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      // 飘落樱花（用预渲染drawImage）
-      petals.forEach(p => {
+      for (let i = 0; i < petals.length; i++) {
+        const p = petals[i];
         p.update();
         drawPetalFast(p, false);
-      });
-
-      // 鼠标轨迹花瓣（带发光预渲染）
-      trailPetals = trailPetals.filter(p => {
-        p.update();
-        p.life -= p.decay;
-        p.opacity = p.life * 0.8;
-        if (p.life > 0) {
-          drawPetalFast(p, true);
-          return true;
-        }
-        return false;
-      });
-
-      // 点击爆发花瓣（拖尾+发光预渲染）
-      burstPetals = burstPetals.filter(p => {
-        const alive = p.update();
-        if (alive) {
-          // 拖尾（简化：用低透明度drawImage画历史位置）
-          if (p.trail && p.trail.length > 1) {
-            ctx.save();
-            ctx.globalAlpha = p.opacity * 0.2;
-            for (let i = 0; i < p.trail.length; i += 2) {
-              const t = p.trail[i];
-              const s = p.size * 1.2;
-              ctx.drawImage(prerenderedPetals[p.colorIndex], t.x - s/2, t.y - s/2, s, s);
-            }
-            ctx.restore();
-          }
-          drawPetalFast(p, true);
-        }
-        return alive;
-      });
-
-      animId = requestAnimationFrame(animate);
-    }
-    animId = requestAnimationFrame(animate);
-
-    // 页面不可见时暂停
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) {
-        if (animId) cancelAnimationFrame(animId);
-      } else {
-        lastFrameTime = 0;
-        animId = requestAnimationFrame(animate);
       }
+
+      if (trailPetals.length) {
+        trailPetals = trailPetals.filter(p => {
+          p.update();
+          p.life -= p.decay;
+          p.opacity = p.life * 0.8;
+          if (p.life > 0) { drawPetalFast(p, true); return true; }
+          return false;
+        });
+      }
+
+      if (burstPetals.length) {
+        burstPetals = burstPetals.filter(p => {
+          const alive = p.update();
+          if (alive) {
+            if (p.trail && p.trail.length > 1) {
+              ctx.globalAlpha = p.opacity * 0.2;
+              for (let i = 0; i < p.trail.length; i += 2) {
+                const t = p.trail[i];
+                const s = p.size * 1.2;
+                ctx.drawImage(prerenderedPetals[p.colorIndex], t.x - s / 2, t.y - s / 2, s, s);
+              }
+              ctx.globalAlpha = 1;
+            }
+            drawPetalFast(p, true);
+          }
+          return alive;
+        });
+      }
+    }
+
+    function start() {
+      if (isRunning || !isVisible) return;
+      isRunning = true;
+      lastFrameTime = 0;
+      animId = requestAnimationFrame(step);
+    }
+    function stop() {
+      isRunning = false;
+      if (animId) { cancelAnimationFrame(animId); animId = null; }
+    }
+
+    // 标签页隐藏：完全停止
+    document.addEventListener('visibilitychange', () => {
+      isVisible = !document.hidden;
+      if (isVisible) start(); else stop();
     });
+    // 滚动离开顶部区域：暂停（樱花只在首屏有意义）
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > window.innerHeight * 1.2) { if (isVisible) { isVisible = false; stop(); } }
+      else if (!isVisible && !document.hidden) { isVisible = true; start(); }
+    }, { passive: true });
+
+    start();
   }
 
   // ========== 滚动进度条 + 回到顶部（合并监听） ==========
@@ -3799,7 +4001,7 @@ document.addEventListener('DOMContentLoaded', updateNavAuth);
   // ========== 按钮波纹效果 ==========
   function initRippleEffect() {
     document.addEventListener('click', function(e) {
-      const btn = e.target.closest('.download-btn, .reward-btn, .bilibili-btn, .group-copy-btn, .back-home, .intro-skip, .nav-menu a');
+      const btn = e.target.closest('.download-btn, .reward-btn, .bilibili-btn, .group-copy-btn, .back-home, .nav-menu a');
       if (!btn) return;
       btn.classList.add('ripple-btn');
       const rect = btn.getBoundingClientRect();
@@ -3846,16 +4048,34 @@ document.addEventListener('DOMContentLoaded', updateNavAuth);
     // 先启动计数动画（用默认值兜底）
     initCountUp();
 
-    // 异步获取B站实时数据，成功后更新数字
+    // 异步获取B站数据（本地 stats.json 缓存），成功后更新数字
     fetchBilibiliStats().then(stats => {
       if (!stats) return;
       const statNums = document.querySelectorAll('.profile-stat-num');
       const mapping = [stats.fans, stats.following, stats.likes, stats.videos];
       statNums.forEach((el, i) => {
         if (mapping[i] !== undefined) {
-          el.textContent = mapping[i];
+          el.textContent = Number(mapping[i]).toLocaleString();
         }
       });
+      // 同时更新视频卡片的播放/点赞/收藏（避免首页数字永远是旧的）
+      const vids = stats.videos_detail;
+      if (Array.isArray(vids) && vids.length) {
+        // 静态首页用 .video-card-new + .video-meta-item，后台注入用 .video-card + .video-stat-item，两种都兼容
+        document.querySelectorAll('.video-card-new, .video-card').forEach(card => {
+          const html = card.outerHTML;
+          const hit = vids.find(v => v.bvid && html.indexOf(v.bvid) !== -1);
+          if (!hit) return;
+          const items = card.querySelectorAll('.video-stat-item, .video-meta-item');
+          const vals = [hit.play, hit.like, hit.fav];
+          items.forEach((item, i) => {
+            if (vals[i] === undefined) return;
+            // 保留 svg，只替换末尾文本节点
+            const last = item.lastChild;
+            if (last && last.nodeType === 3) last.textContent = String(Number(vals[i]) || 0).toLocaleString();
+          });
+        });
+      }
     });
   });
 })();
@@ -3928,14 +4148,14 @@ function showToast() {
     sign: '粉丝群1003572258 名字:Bili_剑修哥',
     groupName: 'Bili_剑修哥', groupNum: '1003572258',
     bilibili: 'https://space.bilibili.com/36518358',
-    fans: 365, following: 412, likes: 1201, videos: 12, realtime: true,
+    fans: 393, following: 442, likes: 1356, videos: 15, realtime: true,
     videoList: [
-      { title: '【1.20.1材质包适配布吉岛】【动态模糊光影】我用的材质包他来了', bvid: 'BV1Chb8zyEKQ', play: '19052', like: '443', fav: '634', duration: '01:31' },
-      { title: '为了一个动态模糊，让PVP玩家争抢......', bvid: 'BV1VP61BUESV', play: '18665', like: '322', fav: '480', duration: '01:01' },
-      { title: '夸克网盘快速下载方法（以后下载文件都用夸克）', bvid: 'BV1ZpUpB1ECi', play: '3553', like: '55', fav: '47', duration: '00:51' }
+      { title: '【1.20.1材质包适配布吉岛】【动态模糊光影】我用的材质包他来了', bvid: 'BV1Chb8zyEKQ', play: '21040', like: '496', fav: '705', duration: '01:31' },
+      { title: '为了一个动态模糊，让PVP玩家争抢......', bvid: 'BV1VP61BUESV', play: '21376', like: '379', fav: '561', duration: '01:01' },
+      { title: '夸克网盘快速下载方法（以后下载文件都用夸克）', bvid: 'BV1ZpUpB1ECi', play: '3911', like: '63', fav: '58', duration: '00:51' }
     ],
     downloadList: [
-      { name: '蓝盾下载', desc: 'Radmin LAN 远程局域网工具，点击即可下载', file: 'files/landun.zip' }
+      { name: '蓝盾下载', desc: 'Radmin LAN 远程局域网工具，点击即可下载', file: 'https://wwbby.lanzoub.com/irAlz44hl17a' }
     ]
   };
 
@@ -3944,7 +4164,7 @@ function showToast() {
     cfg = Object.assign({}, defaultCfg, window.__SITE_CONFIG__);
   } else {
     try {
-      const saved = localStorage.getItem('siteConfig');
+      const saved = storeGet('siteConfig');
       if (saved) cfg = Object.assign({}, defaultCfg, JSON.parse(saved));
     } catch(e) {}
   }
@@ -3993,7 +4213,7 @@ function showToast() {
         return `<a href="${link}" target="_blank" rel="noopener noreferrer" class="video-card">
           <div class="video-cover">
             <span class="video-rank">${rankLabels[i] || ''}</span>
-            <img src="images/video${imgIdx}.jpg" alt="视频封面" onerror="this.style.display='none'">
+            <img src="images/video${imgIdx}.jpg" alt="视频封面" loading="lazy" decoding="async" onerror="this.style.display='none'">
             <div class="video-play-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
             <span class="video-duration">${v.duration || ''}</span>
           </div>
@@ -4050,54 +4270,140 @@ function showToast() {
   <button class="wallpaper-btn active" data-wp="1" style="background-image:url('images/wallpapers/wp1-desktop.jpg')" onclick="switchWallpaper(1)" title="原神"></button>
   <button class="wallpaper-btn" data-wp="2" style="background-image:url('images/wallpapers/wp2-desktop.jpg')" onclick="switchWallpaper(2)" title="动漫1"></button>
   <button class="wallpaper-btn" data-wp="3" style="background-image:url('images/wallpapers/wp3-desktop.jpg')" onclick="switchWallpaper(3)" title="动漫2"></button>
-  <button class="wallpaper-btn" data-wp="4" style="background-image:url('images/wallpapers/wp4-desktop.jpg')" onclick="switchWallpaper(4)" title="动漫3"></button>
-  <button class="wallpaper-btn" data-wp="5" style="background-image:url('images/wallpapers/wp5-desktop.jpg')" onclick="switchWallpaper(5)" title="动漫4"></button>
+  <button class="wallpaper-btn" data-wp="4" style="background-image:url('images/wallpapers/wp4-1600.jpg')" onclick="switchWallpaper(4)" title="动漫3"></button>
+  <button class="wallpaper-btn" data-wp="5" style="background-image:url('images/wallpapers/wp5-1600.jpg')" onclick="switchWallpaper(5)" title="动漫4"></button>
 </div>
 
-<!-- FPS 显示器 -->
-<div class="fps-counter" id="fpsCounter">FPS: --</div>
+<!-- ============================================================
+     FPS / 渲染诊断面板
+     默认隐藏。三种打开方式：
+       1) 画面上按 F 键
+       2) 网址加 ?fps=1
+       3) 网址加 ?debug=1（同时显示降级状态与 GPU 判定原因）
+     用途：直接把"卡不卡"量化成数字，并告诉你是哪一环在拖后腿。
+     ============================================================ -->
+<div class="fps-counter" id="fpsCounter" hidden>FPS: --</div>
 
-<!-- FPS 计数器 -->
 <script>
-(function() {
+(function () {
   var el = document.getElementById('fpsCounter');
   if (!el) return;
-  var frames = 0;
-  var lastTime = performance.now();
-  var fps = 0;
 
-  function update(now) {
-    frames++;
-    var delta = now - lastTime;
-    if (delta >= 1000) {
-      fps = Math.round(frames * 1000 / delta);
-      el.textContent = 'FPS: ' + fps;
-      el.className = 'fps-counter';
-      if (fps < 30) el.classList.add('low');
-      else if (fps < 50) el.classList.add('warn');
-      frames = 0;
-      lastTime = now;
-    }
-    requestAnimationFrame(update);
+  var q = String(location.search || '');
+  var showDebug = /[?&]debug=1/.test(q);
+  var enabled = /[?&]fps=1/.test(q) || showDebug;
+  var running = false;
+
+  var frames = 0;
+  var lastTime = 0;
+  var fpsHist = [];        // 最近 20 秒，用于算 P95 和抖动
+  var worstFrame = 0;
+  var longFrames = 0;      // 单帧 > 33ms（掉到 30fps 以下）的次数
+  var sampleStart = 0;
+
+  function qs(k) {
+    try { return new URLSearchParams(q).get(k); } catch (e) { return null; }
   }
-  requestAnimationFrame(update);
+
+  function gpuState() {
+    var h = document.documentElement;
+    if (h.classList.contains('ec-nogpu')) {
+      return '无GPU降级(' + (window.EdgeCompat && EdgeCompat.noGPUReason || '?') + ')';
+    }
+    return 'GPU正常';
+  }
+
+  function refresh() {
+    if (!running) return;
+    el.hidden = false;
+
+    var now = performance.now();
+    frames++;
+    if (lastTime) {
+      var dt = now - lastTime;
+      if (dt > 33) longFrames++;
+      if (dt > worstFrame) worstFrame = dt;
+    }
+    lastTime = now;
+
+    var elapsed = now - sampleStart;
+    if (elapsed < 1000) { requestAnimationFrame(refresh); return; }
+
+    var fps = Math.round((frames * 1000) / elapsed);
+    // 只保留最近 8 个样本（约 8 秒），开屏过渡期的个别尖峰会被快速挤出
+    fpsHist.push(fps);
+    if (fpsHist.length > 8) fpsHist.shift();
+
+    // P5 = 最差的那 5% 时刻的帧率（判断卡顿，不是看平均）
+    // 注意：不能用 `p5 || fps`，帧率可能是合法值但下标算出来是 undefined
+    var sorted = fpsHist.slice().sort(function (a, b) { return a - b; });
+    var idx = Math.floor((sorted.length - 1) * 0.05);
+    var p5 = (typeof sorted[idx] === 'number') ? sorted[idx] : fps;
+
+    // 如果采样还不足 10 秒，标注"采样中"，避免一眼看到个位数误判
+    var sampling = fpsHist.length < 5;
+    var line = 'FPS: ' + fps + '  最低: ' + p5 + '  最差帧: ' + Math.round(worstFrame) + 'ms'
+      + (sampling ? '  [采样中 ' + fpsHist.length + '/5]' : '');
+    if (showDebug) {
+      line += '\n状态: ' + gpuState();
+      line += '\n掉帧(>33ms): ' + longFrames + ' 次';
+      line += '\n毛玻璃: ' + (document.documentElement.classList.contains('ec-nogpu') ? '已关闭' : '开启');
+      var ov = document.getElementById('introOverlay');
+      line += '\n开屏遮罩: ' + (ov ? '存在' : '已移除');
+      line += '\n动画元素: ' + (function () {
+        var n = 0, all = document.querySelectorAll('*');
+        for (var i = 0; i < all.length; i++) {
+          var an = getComputedStyle(all[i]).animationName;
+          if (an && an !== 'none') n++;
+        }
+        return n;
+      })();
+    }
+    el.textContent = line;
+
+    el.className = 'fps-counter';
+    if (fps < 30) el.classList.add('low');
+    else if (fps < 50) el.classList.add('warn');
+
+    frames = 0;
+    worstFrame = 0;
+    longFrames = 0;
+    sampleStart = now;
+    requestAnimationFrame(refresh);
+  }
+
+  function enable() {
+    if (running) return;
+    running = true;
+    frames = 0;
+    lastTime = 0;
+    sampleStart = performance.now();
+    requestAnimationFrame(refresh);
+  }
+  window.enableFpsPanel = enable;
+
+  window.addEventListener('keydown', function (e) {
+    // 输入框里按 F 不算
+    var t = e.target;
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+    if (e.key === 'f' || e.key === 'F') { enable(); }
+  });
+
+  if (enabled) enable();
 })();
 </script>
-
-<!-- 不蒜子访问计数器 -->
-<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 <script>
 // 最后更新时间 + 文章数目
 (function() {
   var el = document.getElementById('lastUpdate');
   if (el) {
-    var updateDate = '2026-08-25';
+    var updateDate = '2026-11-21';
     el.textContent = updateDate;
   }
   // 自动统计日志页面的文章数目
   var articleEl = document.getElementById('articleCount');
   if (articleEl) {
-    fetch('/rz.html')
+    fetch('rz.html')
       .then(function(r) { return r.text(); })
       .then(function(html) {
         var count = (html.match(/class="timeline-item/g) || []).length;
@@ -4107,52 +4413,537 @@ function showToast() {
   }
 })();
 
-// 不蒜子加载超时处理：5秒后如果还没加载出来，显示"加载中"
-setTimeout(function() {
-  var uv = document.getElementById('busuanzi_container_site_uv');
-  var pv = document.getElementById('busuanzi_container_site_pv');
-  if (uv && getComputedStyle(uv).display === 'none') {
-    uv.style.display = 'inline-flex';
-    var uvVal = document.getElementById('busuanzi_value_site_uv');
-    if (uvVal && !uvVal.textContent) uvVal.textContent = '...';
-  }
-  if (pv && getComputedStyle(pv).display === 'none') {
-    pv.style.display = 'inline-flex';
-    var pvVal = document.getElementById('busuanzi_value_site_pv');
-    if (pvVal && !pvVal.textContent) pvVal.textContent = '...';
-  }
-}, 5000);
+// 说明：原「不蒜子加载超时兜底」逻辑已随第三方计数器一并移除。
 </script>
-
+<script src="gsap.min.js"></script>
 <script>
-// ===== 禁用F12和右键 =====
-(function() {
-  // 禁用右键
-  document.addEventListener('contextmenu', function(e) { e.preventDefault(); return false; });
-  // 禁用F12
-  document.addEventListener('keydown', function(e) {
-    if (e.key === 'F12') { e.preventDefault(); return false; }
-    // Ctrl+Shift+I / J / C
-    if (e.ctrlKey && e.shiftKey && ['I','J','C'].includes(e.key.toUpperCase())) { e.preventDefault(); return false; }
-    // Ctrl+U 查看源码
-    if (e.ctrlKey && e.key.toUpperCase() === 'U') { e.preventDefault(); return false; }
-    // Ctrl+S 保存
-    if (e.ctrlKey && e.key.toUpperCase() === 'S') { e.preventDefault(); return false; }
-  });
-  // 检测开发者工具打开（简单检测）
-  let devtoolsOpen = false;
-  setInterval(function() {
-    const widthThreshold = window.outerWidth - window.innerWidth > 160;
-    const heightThreshold = window.outerHeight - window.innerHeight > 160;
-    if (widthThreshold || heightThreshold) {
-      if (!devtoolsOpen) {
-        devtoolsOpen = true;
-        // 可以在这里做处理，比如刷新页面
-      }
-    } else {
-      devtoolsOpen = false;
+(function () {
+  var overlay = document.getElementById('introOverlay');
+  var canvas  = document.getElementById('introCanvas');
+  if (!overlay) return;
+  if (!window.gsap) { if (overlay.parentNode) overlay.parentNode.removeChild(overlay); return; }
+  if (!canvas) return;
+
+  var ctx = null;
+  try { ctx = canvas.getContext('2d', { alpha: true, desynchronized: true }); } catch (e) { ctx = null; }
+  if (!ctx) ctx = canvas.getContext('2d');
+  if (!ctx) { if (overlay.parentNode) overlay.parentNode.removeChild(overlay); return; }
+
+  // ============ 时间轴（12s 压缩到 5.6s）============
+  var T_UNITE = 1.50;   // 开始向中心收拢
+  var T_BOOM  = 1.88;   // 爆炸
+  var T_DISP  = 2.46;   // 散开到最远
+  var T_TITLE = 3.18;   // 重聚成字
+
+  var L = 6000, V0 = 80, V1 = 2600;
+  var TITLE = 'B站剑修';
+
+  function clamp(x, a, b) { return x < a ? a : (x > b ? b : x); }
+  function smoothstep(a, b, x) { var t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }
+
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  var rand = mulberry32(7);
+
+  // ============ 相机 ============
+  function camZ(t) {
+    if (t <= T_UNITE) {
+      var u = t / T_UNITE;
+      return 7600 * Math.pow(u, 1.55) + 420 * u;
     }
-  }, 1000);
+    if (t <= T_BOOM) {
+      return 8020 + 1900 * ((t - T_UNITE) / (T_BOOM - T_UNITE));
+    }
+    return 9920 + 26 * Math.min(t - T_BOOM, T_TITLE - T_BOOM);
+  }
+  var Z_CORE  = camZ(T_BOOM) + 820;
+  var Z_TITLE = camZ(T_TITLE) + 700;
+
+  var RING_R = 172;
+  var RINGS = [];
+  (function () {
+    var ringT = [0.82, 1.16, 1.46];
+    for (var i = 0; i < ringT.length; i++) {
+      RINGS.push({ z: camZ(ringT[i]), tk: ringT[i], rgb: (i % 2 === 0) ? [255, 206, 224] : [255, 202, 152] });
+    }
+  })();
+
+  // ============ 画布 ============
+  var W = 0, H = 0, CX = 0, CY = 0, S = 1, N = 0;
+  var targets = [], P = [], built = false;
+  var skelK = 1, skelFS = 248;
+
+  function fit() {
+    var cw = overlay.clientWidth || window.innerWidth || 1440;
+    var ch = overlay.clientHeight || window.innerHeight || 900;
+    var cap = Math.min(1, 1560 / Math.max(cw, ch));
+    W = Math.max(2, Math.round(cw * cap));
+    H = Math.max(2, Math.round(ch * cap));
+    canvas.width = W;
+    canvas.height = H;
+    CX = W / 2; CY = H / 2;
+    S = H / 1080;
+    N = Math.round(clamp((W * H) / 480, 1350, 2600));
+    buildTargets();
+    if (!built) { buildParticles(); built = true; }
+    else { retarget(); }
+  }
+
+  // 离屏采样「B站剑修」字形，得到粒子目标点
+  function buildTargets() {
+    var OW = 1024, OH = 380;
+    var off = document.createElement('canvas');
+    off.width = OW; off.height = OH;
+    var o = off.getContext('2d');
+    o.clearRect(0, 0, OW, OH);
+    o.fillStyle = '#fff';
+    o.textAlign = 'center';
+    o.textBaseline = 'middle';
+    o.font = '900 248px "Noto Sans SC","PingFang SC","Microsoft YaHei","Heiti SC",sans-serif';
+    o.fillText(TITLE, OW / 2, OH / 2 + 8);
+    var mw = o.measureText(TITLE).width;
+    if (!mw || !isFinite(mw)) mw = OW * 0.8;
+
+    // 投影宽 = f*VW/depth*S，反推让成字的宽度占屏 ratio
+    var ratio = (W / H) > 1.05 ? 0.54 : 0.78;
+    var VW = ratio * W * 700 / (900 * S);
+    var k = VW / mw;
+    skelK = ratio * W / mw;
+    skelFS = 248 * skelK;
+
+    var data = o.getImageData(0, 0, OW, OH).data;
+    var pts = [];
+    for (var y = 0; y < OH; y += 2) {
+      var row = y * OW;
+      for (var x = 0; x < OW; x += 2) {
+        if (data[(row + x) * 4 + 3] > 140) {
+          pts.push({ x: (x - OW / 2) * k, y: (y - OH / 2) * k });
+        }
+      }
+    }
+    for (var i = pts.length - 1; i > 0; i--) {
+      var j = Math.floor(rand() * (i + 1));
+      var tmp = pts[i]; pts[i] = pts[j]; pts[j] = tmp;
+    }
+    if (!pts.length) pts.push({ x: 0, y: 0 });
+    targets = pts;
+  }
+
+  function retarget() {
+    for (var i = 0; i < P.length; i++) {
+      var tg = targets[i % targets.length];
+      P[i].tx = tg.x; P[i].ty = tg.y;
+    }
+  }
+
+  function buildParticles() {
+    var NT = targets.length;
+    P.length = 0;
+    for (var i = 0; i < N; i++) {
+      var a = rand() * Math.PI * 2;
+      var rho = 210 + 1250 * Math.pow(rand(), 0.8);
+      var zw = rand() * L;
+      var s = rand();
+      var cls = (rand() < 0.16) ? 1 : 0;
+      var ph = rand() * Math.PI * 2;
+      var fq = 0.6 + rand() * 1.0;
+      var zz = -0.55 + 1.55 * rand();
+      var phi = rand() * Math.PI * 2;
+      var rxy = Math.sqrt(Math.max(0, 1 - zz * zz));
+      var mag = 300 + 2600 * Math.pow(rand(), 1.6);
+      var sw = (1.2 + 2 * rand()) * (rand() < 0.5 ? -1 : 1);
+      var tg = targets[i % NT];
+      P.push({
+        a: a, rho: rho, zw: zw, s: s, cls: cls, ph: ph, fq: fq,
+        dir: { x: rxy * Math.cos(phi), y: rxy * Math.sin(phi), z: zz },
+        mag: mag, sw: sw, tx: tg.x, ty: tg.y
+      });
+    }
+  }
+
+  // ============ 位置（纯函数，只依赖 t）============
+  function place(p, t) {
+    if (t < T_BOOM) {
+      var kk = 1 - 0.88 * smoothstep(T_UNITE, T_BOOM, t);
+      var dz = p.zw - camZ(t);
+      return {
+        X: p.rho * Math.cos(p.a) * kk,
+        Y: p.rho * Math.sin(p.a) * kk,
+        d: (((dz % L) + L) % L) + 60
+      };
+    }
+    if (t <= T_DISP) {
+      var tau = Math.min(1, (t - T_BOOM) / (T_DISP - T_BOOM));
+      var g = 1 - Math.pow(1 - tau, 3);
+      return {
+        X: p.dir.x * p.mag * g,
+        Y: p.dir.y * p.mag * g,
+        d: Z_CORE + p.dir.z * p.mag * g - camZ(t)
+      };
+    }
+    var e = smoothstep(T_DISP, T_TITLE, t);
+    var Ex = p.dir.x * p.mag, Ey = p.dir.y * p.mag, Ez = Z_CORE + p.dir.z * p.mag;
+    var Qx = Ex + (p.tx - Ex) * e;
+    var Qy = Ey + (p.ty - Ey) * e;
+    var Qz = Ez + (Z_TITLE - Ez) * e;
+    var th = Math.sin(Math.PI * e) * p.sw;
+    var c = Math.cos(th), sn = Math.sin(th);
+    // 成字后让每颗粒子做极小圆周呼吸，线段才有长度、字才"活"
+    var brx = 0, bry = 0;
+    if (t > T_TITLE) {
+      var ang = t * (6 + p.fq * 6) + p.ph * 3;
+      brx = Math.cos(ang) * 1.8;
+      bry = Math.sin(ang) * 1.8;
+    }
+    return { X: Qx * c - Qy * sn + brx, Y: Qx * sn + Qy * c + bry, d: Qz - camZ(t) };
+  }
+
+  // ============ 调色板 / 批处理池 ============
+  var PAL = [
+    [255, 214, 228],   // 0 浅粉
+    [255, 184, 77],    // 1 暖金
+    [255, 245, 248],   // 2 白热
+    [255, 150, 90],    // 3 橙
+    [255, 77, 125],    // 4 玫红
+    [255, 242, 238]    // 5 成字暖白
+  ];
+  var A_REP = [0.09, 0.26, 0.43, 0.60, 0.77, 0.93];
+  var W_REP = [0.9, 1.5, 2.4];
+
+  var SLOTS = [];
+  (function () {
+    for (var i = 0; i < 120; i++) SLOTS.push({ ci: 0, ai: 0, wi: 0, segs: [] });
+  })();
+  var KEYMAP = new Int32Array(108);
+
+  function speedNorm(t) {
+    if (t < T_UNITE) return Math.pow(t / T_UNITE, 1.2);
+    if (t < T_BOOM) return 1;
+    return 0.32;
+  }
+
+  // ============ 每帧 ============
+  var stopped = false;
+
+  function draw(t) {
+    var f = 900 + (t >= T_BOOM ? 520 * Math.exp(-5.5 * (t - T_BOOM)) : 0);
+    var roll = 0.02 * Math.sin(1.7 * t);
+    var shx = 0, shy = 0;
+    if (t >= T_BOOM) {
+      var dt = t - T_BOOM;
+      roll += 0.10 * Math.sin(2 * Math.PI * 0.9 * dt) * Math.exp(-2.2 * dt);
+      var amp = 15 * Math.exp(-3.0 * dt);
+      shx = Math.sin(53 * t) * amp;
+      shy = Math.cos(47 * t) * amp;
+    }
+    var sf = 0.45 + 0.55 * clamp(speedNorm(t), 0, 1);
+
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+
+    // 隧道段压暗背景，粒子对比更强；成字时放开粉色氛围
+    var dim = 0.62 * (1 - smoothstep(T_BOOM + 0.1, T_DISP + 0.5, t));
+    if (dim > 0.01) {
+      ctx.fillStyle = 'rgba(3,1,4,' + dim.toFixed(3) + ')';
+      ctx.fillRect(0, 0, W, H);
+    }
+
+    ctx.save();
+    ctx.translate(CX + shx, CY + shy);
+    ctx.rotate(roll);
+    ctx.translate(-CX, -CY);
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.lineCap = 'round';
+
+    // ---- 粒子：按「色 × 透明度档 × 线宽档」合批，一次 stroke 画一整个批次 ----
+    KEYMAP.fill(-1);
+    var used = 0;
+    var DT = (t < T_BOOM) ? 0.03 : 0.045;
+    var tp = Math.max(t - DT, (t >= T_BOOM ? T_BOOM : 0));
+    var fTP = 900 + (tp >= T_BOOM ? 520 * Math.exp(-5.5 * (tp - T_BOOM)) : 0);
+
+    var ci;
+    if (t < T_UNITE) ci = 2;
+    else if (t < T_BOOM) ci = 2;
+    else if (t < T_DISP) ci = 3;
+    else if (t < T_TITLE) ci = 4;
+    else ci = 5;
+
+    for (var i = 0; i < P.length; i++) {
+      var p = P[i];
+      var pt = place(p, t);
+      if (pt.d < 30) continue;
+      var pp = place(p, tp);
+      if (pp.d < 30) continue;
+      if (Math.abs(pt.d - pp.d) > 500) continue;
+
+      var s1x = CX + f   * pt.X / pt.d * S;
+      var s1y = CY + f   * pt.Y / pt.d * S;
+      if (s1x < -160 || s1x > W + 160 || s1y < -160 || s1y > H + 160) continue;
+      var s0x = CX + fTP * pp.X / pp.d * S;
+      var s0y = CY + fTP * pp.Y / pp.d * S;
+
+      var cix = (t < T_UNITE) ? (p.cls ? 1 : 0) : ci;
+
+      var alpha;
+      if (t < T_BOOM) {
+        alpha = Math.pow(1 - clamp(pt.d / L, 0, 1), 1.4) * (0.22 + 0.55 * p.s) * sf * 1.7;
+      } else {
+        var wob = 0.7 + 0.3 * Math.sin(p.fq * t + p.ph);
+        alpha = 0.9 * wob * (t < T_DISP ? 0.72 : 0.9);
+      }
+      if (alpha <= 0.004) continue;
+
+      var ds = Math.sqrt(900 / pt.d);
+      var lw = (t < T_BOOM)
+        ? (0.9 + 1.7 * p.s) * clamp(ds, 0.5, 2.0)
+        : (1.8 + 2.4 * p.s) * clamp(ds, 0.6, 2.0);
+
+      var ai = Math.min(5, (alpha * 6) | 0);
+      var wi = lw < 1.05 ? 0 : (lw < 1.85 ? 1 : 2);
+      var key = (cix * 18) + (ai * 3) + wi;
+
+      var bi = KEYMAP[key];
+      if (bi < 0) {
+        bi = used++;
+        if (bi >= SLOTS.length) continue;
+        KEYMAP[key] = bi;
+        var sl0 = SLOTS[bi];
+        sl0.ci = cix; sl0.ai = ai; sl0.wi = wi;
+        sl0.segs.length = 0;
+      }
+      var segs = SLOTS[bi].segs;
+      segs.push(s0x, s0y, s1x, s1y);
+    }
+
+    for (var b = 0; b < used; b++) {
+      var slot = SLOTS[b];
+      if (!slot.segs.length) continue;
+      var col = PAL[slot.ci];
+      ctx.strokeStyle = 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + A_REP[slot.ai] + ')';
+      ctx.lineWidth = W_REP[slot.wi];
+      ctx.beginPath();
+      var sg = slot.segs;
+      for (var j = 0; j < sg.length; j += 4) {
+        ctx.moveTo(sg[j], sg[j + 1]);
+        ctx.lineTo(sg[j + 2], sg[j + 3]);
+      }
+      ctx.stroke();
+    }
+
+    // ---- 光环（只在隧道段）----
+    if (t < T_BOOM) {
+      var cz = camZ(t);
+      for (var r = 0; r < RINGS.length; r++) {
+        var ring = RINGS[r];
+        var d = ring.z - cz;
+        if (d < 60 || d > 5200) continue;
+        var a1 = 0.42 * clamp(1 - d / 5200, 0, 1);
+        var ringLW = clamp(2.1 * 900 / d, 1, 4.6);
+        var rgb = ring.rgb;
+
+        ctx.strokeStyle = 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',' + (a1 * 0.17).toFixed(3) + ')';
+        ctx.lineWidth = ringLW * 2.4;
+        ctx.beginPath();
+        for (var q = 0; q <= 96; q++) {
+          var th2 = (q / 96) * Math.PI * 2;
+          var px = CX + f * RING_R * Math.cos(th2) / d * S;
+          var py = CY + f * RING_R * Math.sin(th2) / d * S;
+          if (q === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.stroke();
+
+        ctx.strokeStyle = 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',' + a1.toFixed(3) + ')';
+        ctx.lineWidth = ringLW;
+        ctx.beginPath();
+        for (var q2 = 0; q2 <= 96; q2++) {
+          var th3 = (q2 / 96) * Math.PI * 2;
+          var px2 = CX + f * RING_R * Math.cos(th3) / d * S;
+          var py2 = CY + f * RING_R * Math.sin(th3) / d * S;
+          if (q2 === 0) ctx.moveTo(px2, py2); else ctx.lineTo(px2, py2);
+        }
+        ctx.closePath();
+        ctx.stroke();
+      }
+    }
+
+    // ---- 核心光 ----
+    var dc = Z_CORE - camZ(t);
+    if (t >= 0.9 && dc > 60) {
+      var coreR = (140000 / dc) * (0.35 + 0.65 * smoothstep(0.9, T_BOOM, t)) * (f / 900) * S;
+      if (t >= T_BOOM) coreR *= Math.exp(-3 * (t - T_BOOM));
+      if (coreR > 0.5) {
+        var g2 = ctx.createRadialGradient(CX, CY, 0, CX, CY, coreR);
+        g2.addColorStop(0, 'rgba(255,246,250,0.92)');
+        g2.addColorStop(0.35, 'rgba(255,190,215,0.45)');
+        g2.addColorStop(1, 'rgba(255,120,165,0)');
+        ctx.fillStyle = g2;
+        ctx.beginPath();
+        ctx.arc(CX, CY, coreR, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // ---- 冲击波 ----
+    if (t >= T_BOOM) {
+      var ts = clamp((t - T_BOOM) / 1.0, 0, 1);
+      var Rw = 3400 * (1 - Math.pow(1 - ts, 3));
+      var dd = Z_CORE - camZ(t);
+      if (ts < 1 && dd > 60) {
+        ctx.strokeStyle = 'rgba(255,214,232,' + (0.75 * (1 - ts)).toFixed(3) + ')';
+        ctx.lineWidth = 1 + 7 * (1 - ts);
+        ctx.beginPath();
+        ctx.arc(CX, CY, f * Rw / dd * S, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+    }
+
+    ctx.restore();
+
+    // ---- 闪粉白 ----
+    var flash = 0;
+    if (t < T_BOOM) flash = 0.55 * smoothstep(T_BOOM - 0.14, T_BOOM, t);
+    else flash = 0.92 * Math.exp(-9 * (t - T_BOOM));
+    for (var m = 0; m < RINGS.length; m++) {
+      if (t >= RINGS[m].tk && t < T_BOOM) flash += 0.22 * Math.exp(-14 * (t - RINGS[m].tk));
+    }
+    flash = clamp(flash, 0, 0.95);
+    if (flash > 0.002) {
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.fillStyle = 'rgba(255,232,242,' + flash.toFixed(3) + ')';
+      ctx.fillRect(0, 0, W, H);
+    }
+    ctx.globalCompositeOperation = 'source-over';
+
+    // ---- 字形骨架：极淡的一层，把 1600 颗粒子的轮廓补实 ----
+    var skelA = 0.032 * smoothstep(T_TITLE - 0.34, T_TITLE + 0.18, t);
+    if (skelA > 0.002) {
+      ctx.font = '900 ' + skelFS.toFixed(1) + 'px "Noto Sans SC","PingFang SC","Microsoft YaHei","Heiti SC",sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = 'rgba(255,240,245,' + skelA.toFixed(3) + ')';
+      ctx.fillText(TITLE, CX, CY + 8 * skelK);
+      ctx.textAlign = 'start';
+    }
+  }
+
+  // ============ 播放 ============
+  fit();
+  window.addEventListener('resize', function () { fit(); });
+
+  var startTs = null;
+  var rafId = null;
+
+  function loop(ts) {
+    if (startTs === null) startTs = ts;
+    var t = (ts - startTs) / 1000;
+    if (t > 30) t = 30;
+    draw(t);
+    if (!stopped) rafId = requestAnimationFrame(loop);
+  }
+  rafId = requestAnimationFrame(loop);
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) { stopped = true; if (rafId) cancelAnimationFrame(rafId); }
+  });
+
+  // ============ DOM 时间线 ============
+  var core = document.getElementById('introCore');
+  var mark = document.getElementById('introMark');
+  var markRing = document.getElementById('introMarkRing');
+  var subtitle = document.getElementById('introSubtitle');
+  var rule = document.getElementById('introLogoRule');
+  var dots = Array.prototype.slice.call(overlay.querySelectorAll('.deco-dot'));
+  var ticks = overlay.querySelectorAll('.deco-ruler span');
+  var diamonds = overlay.querySelectorAll('.intro-sub-diamond');
+
+  gsap.set('.intro-grid', { opacity: 0 });
+  gsap.set('.deco-corner', { scale: 0.35, opacity: 0 });
+  gsap.set('.deco-rule', { scaleX: 0, opacity: 0 });
+  gsap.set(ticks, { scaleX: 0 });
+  gsap.set(['.ring-outer', '.ring-inner'], { opacity: 0, scale: 0.9 });
+  gsap.set(mark, { scale: 0.4, opacity: 0, filter: 'blur(10px)' });
+  gsap.set(markRing, { opacity: 0, rotate: -50 });
+  gsap.set(subtitle, { opacity: 0, y: 10, letterSpacing: '0.55em' });
+  gsap.set(diamonds, { opacity: 0, scale: 0 });
+  gsap.set(rule, { scaleX: 0, opacity: 0 });
+
+  document.body.style.overflow = 'hidden';
+
+  var tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
+  tl.to('.intro-grid', { opacity: 1, duration: 1.3, ease: 'power2.out' }, 0)
+    .to('.deco-corner', { scale: 1, opacity: 1, duration: 0.9, stagger: 0.07 }, 0.04)
+    .to(['.ring-outer', '.ring-inner'], { opacity: 1, scale: 1, duration: 1.5, ease: 'power2.out' }, 0.10)
+    .to('.deco-rule', { scaleX: 1, opacity: 1, duration: 1.1, stagger: 0.12 }, 0.16)
+    .to(ticks, { scaleX: 1, duration: 0.8, stagger: 0.035, ease: 'power2.out' }, 0.22)
+    .to(dots, { opacity: 1, duration: 0.7, stagger: 0.05, ease: 'power2.out' }, 1.05)
+    .to(mark, { scale: 1, opacity: 1, filter: 'blur(0px)', duration: 1.0, ease: 'back.out(1.7)' }, T_TITLE - 0.16)
+    .to(markRing, { opacity: 1, rotate: 0, duration: 0.8, ease: 'power2.out' }, T_TITLE)
+    .to(subtitle, { opacity: 1, y: 0, letterSpacing: '0.26em', duration: 1.0, ease: 'power2.out' }, T_TITLE + 0.08)
+    .to(diamonds, { opacity: 1, scale: 1, duration: 0.5, stagger: 0.07, ease: 'back.out(2)' }, T_TITLE + 0.22)
+    .to(rule, { scaleX: 1, opacity: 1, duration: 0.8, ease: 'power2.out' }, T_TITLE + 0.34);
+
+  var autoTimer = null;
+  var leaving = false;
+
+  tl.eventCallback('onComplete', function () {
+    gsap.to('.ring-outer', { rotate: 360, duration: 44, ease: 'none', repeat: -1, transformOrigin: '50% 50%' });
+    gsap.to('.ring-inner', { rotate: -360, duration: 68, ease: 'none', repeat: -1, transformOrigin: '50% 50%' });
+    gsap.to(markRing, { rotate: 360, duration: 26, ease: 'none', repeat: -1 });
+    gsap.to(core, { y: -6, duration: 3.4, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+    gsap.to(subtitle, { opacity: 0.80, duration: 2.8, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+    gsap.to(rule, { opacity: 0.5, duration: 2.6, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+    gsap.to('.intro-glow.g1', { scale: 1.08, opacity: 0.85, duration: 4.4, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+    gsap.to('.intro-glow.g2', { scale: 0.94, opacity: 0.58, duration: 5.2, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+
+    dots.forEach(function (d, i) {
+      gsap.to(d, {
+        y: (i % 2 ? -16 : 16),
+        x: (i % 3 ? 9 : -9),
+        duration: 3.0 + (i % 4) * 0.9,
+        ease: 'sine.inOut', yoyo: true, repeat: -1, delay: i * 0.11
+      });
+    });
+
+    autoTimer = setTimeout(leave, 1300);
+  });
+
+  function leave() {
+    if (leaving) return;
+    leaving = true;
+    stopped = true;
+    if (rafId) cancelAnimationFrame(rafId);
+    if (autoTimer) clearTimeout(autoTimer);
+
+    gsap.killTweensOf(['#introCore', '.deco-dot', '#introMarkRing', '#introSubtitle', '.ring-outer', '.ring-inner', '.intro-glow', '.deco-rule', '#introLogoRule']);
+
+    var exit = gsap.timeline({
+      onComplete: function () {
+        document.body.style.overflow = '';
+        if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
+      }
+    })
+      .to(core, { y: -22, opacity: 0, duration: 0.5, ease: 'power3.in' }, 0)
+      .to(['.intro-deco', '.intro-grid'], { opacity: 0, duration: 0.45, ease: 'power1.in' }, 0.02)
+      .to('#introCanvas', { opacity: 0, duration: 0.45, ease: 'power1.in' }, 0)
+      .to('.intro-glow', { opacity: 0, duration: 0.4, ease: 'power1.in' }, 0)
+      .to(overlay, { opacity: 0, duration: 0.6, ease: 'power2.inOut' }, 0.14);
+
+    if (document.querySelector('.page-wrapper')) {
+      exit.fromTo('.page-wrapper', { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.95, ease: 'expo.out', clearProps: 'transform,opacity' }, 0.14);
+    }
+  }
+
+  setTimeout(leave, 9000);
+  overlay.addEventListener('click', leave);
+  document.addEventListener('keydown', leave);
 })();
 </script>
 </body>

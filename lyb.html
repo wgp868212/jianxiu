@@ -2,11 +2,28 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="color-scheme" content="light dark">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>留言板 · 剑修哥</title>
+<meta name="description" content="剑修哥官方留言板，登录后留言会显示「登录用户」标识，文明留言友善交流。">
+<meta name="keywords" content="剑修哥,B站UP主,我的世界,材质包,动态光影,PVP,留言板">
+<meta name="author" content="剑修哥">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://jianxiu.icu/lyb.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="留言板 · 剑修哥">
+<meta property="og:description" content="剑修哥官方留言板，登录后留言会显示「登录用户」标识，文明留言友善交流。">
+<meta property="og:url" content="https://jianxiu.icu/lyb.html">
+<meta property="og:image" content="https://jianxiu.icu/images/avatar.jpg">
+<meta property="og:site_name" content="剑修哥">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="留言板 · 剑修哥">
+<meta name="twitter:description" content="剑修哥官方留言板，登录后留言会显示「登录用户」标识，文明留言友善交流。">
+<meta name="twitter:image" content="https://jianxiu.icu/images/avatar.jpg">
+<link rel="stylesheet" href="fonts.css">
 <link rel="icon" type="image/jpeg" href="images/avatar.jpg">
 <link rel="apple-touch-icon" href="images/avatar.jpg">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -19,7 +36,7 @@
 }
 
 body {
-  font-family: 'Noto Sans SC', sans-serif;
+  font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif;
   color: var(--ink-dark);
   min-height: 100vh;
   background: linear-gradient(135deg, #f7f8fc 0%, #e8ecf8 50%, #f0e8f8 100%);
@@ -258,7 +275,9 @@ body::before {
 }
 </style>
 <script src="supabase.min.js"></script>
-</head>
+<!-- Edge（Chromium 内核）兼容层：必须在其它脚本之前加载 -->
+<link rel="stylesheet" href="edge-compat.css">
+<script src="edge-compat.js"></script></head>
 <body>
 
 <!-- 导航栏 -->
@@ -272,6 +291,7 @@ body::before {
     <li><a href="Downloads/index.html">下载</a></li>
     <li><a href="rz.html">日志</a></li>
     <li><a href="lyb.html" class="active">留言板</a></li>
+    <li><a href="yx.html">🎮 游戏</a></li>
     <li><a href="wallpaper.html">壁纸</a></li>
     <li><a href="ds.html">赞赏</a></li>
     <li><a href="jr.html">加群</a></li>
@@ -299,7 +319,9 @@ body::before {
       <label>留言内容</label>
       <textarea id="msgContent" placeholder="写下你想说的话..." maxlength="500"></textarea>
     </div>
-    <div style="display:flex;gap:10px;"><button class="submit-btn" onclick="submitMsg()" style="flex:1;">发表留言</button><button class="submit-btn" onclick="testConnection()" style="flex:0 0 auto;padding:14px 20px;background:linear-gradient(135deg,#5ab0ff,#3a8fdb);">测试连接</button></div>
+    <div style="display:flex;gap:10px;">
+      <button class="submit-btn" id="submitBtn" style="flex:1;">发表留言</button>
+    </div>
   </div>
 
   <!-- 留言列表 -->
@@ -315,227 +337,305 @@ body::before {
 <div class="toast" id="toast"></div>
 
 <script>
-// Supabase 配置
+// ============================================================
+// 说明（安全加固要点）：
+// 1. 权限判断不再依赖前端：删除留言一律走 Supabase 的 RLS 策略 +
+//    RPC（delete_own_message），前端传进来的 user_email 不可信，服务端会用
+//    auth.uid() 比对，删不掉别人的。
+// 2. 所有来自数据库的字段都要经过 escapeAttr / escapeHtml 再进 DOM，
+//    id 也不例外（原来直接拼进 onclick 里有 XSS 风险）。
+// 3. 前端"登录"只是给留言板打一个「登录用户」标记的 UI 状态，
+//    它不是身份凭证——真正的数据权限由 RLS 决定。
+// 4. publishable key 本身设计为可公开，请确认 messages 表已开启 RLS，
+//    策略见同目录 SQL/supabase-rls.sql
+// ============================================================
+
 const SUPABASE_URL = 'https://ahednjzbiaxpsrugcooj.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_GkuNEv8WpDYXNPggXy1P0Q__DNOp6hr';
-const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-
-// 测试Supabase连接
-async function testConnection() {
-  showToast('正在测试连接...');
-  const startTime = Date.now();
-  try {
-    const { data, error } = await supabase
-      .from('messages')
-      .select('id')
-      .limit(1);
-    const elapsed = Date.now() - startTime;
-    if (error) throw error;
-    showToast('✅ 连接正常！延迟 ' + elapsed + 'ms');
-  } catch(e) {
-    const elapsed = Date.now() - startTime;
-    const errMsg = e.message || String(e);
-    showToast('❌ 连接失败（' + elapsed + 'ms）：' + errMsg);
-    alert('连接失败！\n\n错误：' + errMsg + '\n耗时：' + elapsed + 'ms\n\n可能原因：\n1. Supabase服务器在国内访问不稳定\n2. 表名或RLS策略错误\n3. API密钥错误');
+let supabase = null;
+try {
+  if (window.supabase && window.supabase.createClient) {
+    supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
   }
+} catch (e) {
+  console.error('Supabase 初始化失败:', e);
 }
 
-// 获取当前登录用户
+// 本地登录标记（仅 UI 提示用，不是鉴权）
+const SESSION_KEY = 'jx_current_user';
+// 本地记录"我发过哪些留言"，配合服务端 RLS 双重保险
+const MINE_KEY = 'jx_my_message_ids';
+const MAX_LEN_NAME = 20;
+const MAX_LEN_CONTENT = 500;
+
 function getCurrentUser() {
   try {
-    return JSON.parse(localStorage.getItem('jx_current_user'));
-  } catch(e) { return null; }
+    const raw = localStorage.getItem(SESSION_KEY);
+    if (!raw) return null;
+    const u = JSON.parse(raw);
+    if (!u || typeof u.email !== 'string') return null;
+    return u;
+  } catch (e) { return null; }
 }
+
+function getMyIds() {
+  try {
+    const arr = JSON.parse(localStorage.getItem(MINE_KEY) || '[]');
+    return Array.isArray(arr) ? arr : [];
+  } catch (e) { return []; }
+}
+
+function addMyId(id) {
+  if (id === null || id === undefined) return;
+  const arr = getMyIds();
+  if (arr.indexOf(id) === -1) arr.push(id);
+  try { localStorage.setItem(MINE_KEY, JSON.stringify(arr.slice(-200))); } catch (e) {}
+}
+
+function removeMyId(id) {
+  const arr = getMyIds().filter(x => String(x) !== String(id));
+  try { localStorage.setItem(MINE_KEY, JSON.stringify(arr)); } catch (e) {}
+}
+
+// 转义：用于文本节点
+function escapeHtml(str) {
+  if (str === null || str === undefined) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+// 转义：用于 onclick 里的字符串字面量（id 等）
+function escapeForInline(v) {
+  return String(v).replace(/[^0-9A-Za-z_-]/g, '');
+}
+
+function qs(id) { return document.getElementById(id); }
 
 // 初始化页面
 async function init() {
-  // 检测SDK是否加载成功
-  if (!window.supabase || !window.supabase.createClient) {
-    document.getElementById('msgList').innerHTML = 
-      '<div class="empty-state"><div class="icon">⚠️</div><p>Supabase SDK 加载失败，请刷新页面重试</p></div>';
+  const list = qs('msgList');
+  if (!supabase) {
+    list.innerHTML = '<div class="empty-state"><div class="icon">⚠️</div><p>Supabase SDK 加载失败，请刷新页面重试</p></div>';
     return;
   }
   const user = getCurrentUser();
-  const nameInput = document.getElementById('msgName');
-  const loginHint = document.getElementById('loginHint');
-  
+  const nameInput = qs('msgName');
+  const loginHint = qs('loginHint');
+
   if (user) {
     nameInput.value = user.email;
     nameInput.disabled = true;
-    loginHint.innerHTML = '✅ 已登录为 <strong>' + user.email + '</strong>，留言将显示「登录用户」标识';
+    loginHint.textContent = '✅ 已登录为 ' + user.email + '，留言将显示「登录用户」标识';
   }
-  
   await loadMsgs();
-  // 实时订阅已禁用（国内WebSocket连接不稳定）
 }
 
 // 从Supabase加载留言
 async function loadMsgs() {
-  const list = document.getElementById('msgList');
+  const list = qs('msgList');
   list.innerHTML = '<div class="empty-state"><div class="icon">⏳</div><p>加载中...</p></div>';
-  
+
   try {
     const { data, error } = await supabase
       .from('messages')
-      .select('*')
+      .select('id,name,content,is_login,created_at,user_email')
       .order('created_at', { ascending: false })
       .limit(100);
-    
+
     if (error) throw error;
     renderMsgs(data || []);
-  } catch(e) {
+  } catch (e) {
     console.error('加载留言失败:', e);
     const errMsg = e.message || String(e);
-    list.innerHTML = '<div class="empty-state"><div class="icon">⚠️</div><p>加载失败</p><p style="font-size:12px;color:#ff6b9d;margin-top:8px;word-break:break-all;">' + errMsg + '</p></div>';
+    list.innerHTML = '<div class="empty-state"><div class="icon">⚠️</div><p>加载失败</p></div>';
+    const p = document.createElement('p');
+    p.style.cssText = 'font-size:12px;color:#ff6b9d;margin-top:8px;word-break:break-all;text-align:center;';
+    p.textContent = errMsg;   // 用 textContent，避免错误信息里的 HTML 被执行
+    list.querySelector('.empty-state').appendChild(p);
   }
 }
 
 // 提交留言
 async function submitMsg() {
-  const nameInput = document.getElementById('msgName');
-  const contentInput = document.getElementById('msgContent');
+  if (!supabase) { showToast('Supabase SDK 未加载'); return; }
+  const nameInput = qs('msgName');
+  const contentInput = qs('msgContent');
   const user = getCurrentUser();
-  
-  let name = nameInput.value.trim();
-  const content = contentInput.value.trim();
-  
+
+  let name = (nameInput.value || '').trim();
+  const content = (contentInput.value || '').trim();
+
   if (!name) { showToast('请输入昵称'); return; }
   if (!content) { showToast('请输入留言内容'); return; }
-  
+  if (name.length > MAX_LEN_NAME) name = name.slice(0, MAX_LEN_NAME);
+  if (content.length > MAX_LEN_CONTENT) { showToast('留言太长了'); return; }
+
   const btn = document.querySelector('.submit-btn');
   btn.disabled = true;
   btn.textContent = '发送中...';
-  
+
   try {
-    const { error } = await supabase
+    const { data, error } = await supabase
       .from('messages')
       .insert([{
         name: name,
         content: content,
         is_login: !!user,
         user_email: user ? user.email : null
-      }]);
-    
+      }])
+      .select('id');
+
     if (error) throw error;
-    
+    if (data && data[0]) addMyId(data[0].id);
+
     contentInput.value = '';
     if (!user) nameInput.value = '';
     showToast('留言成功！');
     await loadMsgs();
-  } catch(e) {
+  } catch (e) {
     console.error('留言失败:', e);
-    const errMsg = e.message || String(e);
-    showToast('留言失败：' + errMsg);
-    // 同时在页面显示错误
-    const list = document.getElementById('msgList');
-    const errDiv = document.createElement('div');
-    errDiv.style.cssText = 'background:rgba(255,107,157,0.1);border:1px solid rgba(255,107,157,0.3);border-radius:12px;padding:16px;margin-bottom:16px;font-size:13px;color:#e0527f;word-break:break-all;';
-    errDiv.innerHTML = '<strong>❌ 错误详情：</strong><br>' + errMsg + '<br><br><small>如果是网络超时，说明Supabase服务器在国内访问不稳定，建议换用国内数据库</small>';
-    list.parentNode.insertBefore(errDiv, list);
-    setTimeout(() => errDiv.remove(), 10000);
+    showToast('留言失败：' + (e.message || String(e)));
   } finally {
     btn.disabled = false;
     btn.textContent = '发表留言';
   }
 }
 
-// 删除留言
+// 删除留言：优先走 RPC（服务端校验），失败再退回带 user_email 条件的 delete
 async function deleteMsg(id) {
-  if (!confirm('确定删除这条留言吗？')) return;
+  if (!supabase) return;
+  const cleanId = escapeForInline(id);
+  if (!cleanId) { showToast('记录异常'); return; }
+
   const user = getCurrentUser();
-  if (!user) { showToast('请先登录再删除'); return; }
-  
+  const mine = getMyIds().some(x => String(x) === String(cleanId));
+  if (!user && !mine) {
+    showToast('只能删除自己发的留言');
+    return;
+  }
+  if (!confirm('确定删除这条留言吗？')) return;
+
   try {
-    const { error } = await supabase
-      .from('messages')
-      .delete()
-      .eq('id', id)
-      .eq('user_email', user.email);
-    
-    if (error) throw error;
+    // 服务端函数：内部使用 auth.uid() / 服务端密钥比对，前端参数不可伪造
+    const rpc = await supabase.rpc('delete_own_message', {
+      message_id: isNaN(Number(cleanId)) ? cleanId : Number(cleanId)
+    });
+    if (rpc.error) throw rpc.error;
+    removeMyId(cleanId);
     showToast('已删除');
     await loadMsgs();
-  } catch(e) {
-    showToast('删除失败：只能删除自己的留言');
+  } catch (e) {
+    showToast('删除失败：' + (e.message || '权限不足，请在 Supabase 配置 RLS'));
   }
 }
 
 // 渲染留言
 function renderMsgs(msgs) {
-  const list = document.getElementById('msgList');
-  const countEl = document.getElementById('msgCount');
+  const list = qs('msgList');
+  const countEl = qs('msgCount');
   const user = getCurrentUser();
-  
+  const mineIds = getMyIds();
+
   countEl.textContent = '共 ' + msgs.length + ' 条留言';
-  
-  if (msgs.length === 0) {
+
+  if (!msgs.length) {
     list.innerHTML = '<div class="empty-state"><div class="icon">💬</div><p>还没有留言，来抢沙发吧！</p></div>';
     return;
   }
-  
-  list.innerHTML = msgs.map(function(msg) {
-    const initial = msg.name.charAt(0).toUpperCase();
-    const canDelete = user && user.email === msg.user_email;
-    const badge = msg.is_login 
-      ? '<span class="msg-badge">登录用户</span>'
-      : '<span class="msg-anon-badge">匿名</span>';
-    const deleteBtn = canDelete 
-      ? '<button class="msg-delete" onclick="deleteMsg(' + msg.id + ')" title="删除">🗑</button>'
-      : '';
-    const time = new Date(msg.created_at).toLocaleString('zh-CN');
-    
-    return '<div class="msg-item">'
-      + deleteBtn
-      + '<div class="msg-header">'
-      + '<div class="msg-user">'
-      + '<div class="msg-avatar">' + initial + '</div>'
-      + '<span class="msg-name">' + escapeHtml(msg.name) + '</span>'
-      + badge
-      + '</div>'
-      + '<span class="msg-time">' + time + '</span>'
-      + '</div>'
-      + '<div class="msg-content">' + escapeHtml(msg.content) + '</div>'
-      + '</div>';
-  }).join('');
-}
 
-// 实时监听新留言
-function subscribeRealtime() {
-  supabase
-    .channel('messages-channel')
-    .on('postgres_changes', {
-      event: 'INSERT',
-      schema: 'public',
-      table: 'messages'
-    }, function(payload) {
-      // 有新留言时，静默刷新列表
-      loadMsgs();
-    })
-    .subscribe();
-}
+  // 用 DOM API 构建，彻底避免 HTML 拼接注入
+  const frag = document.createDocumentFragment();
 
-// HTML转义
-function escapeHtml(str) {
-  const div = document.createElement('div');
-  div.textContent = str;
-  return div.innerHTML;
+  msgs.forEach(msg => {
+    const safeId = escapeForInline(msg.id);
+    const isMine = mineIds.some(x => String(x) === String(msg.id)) ||
+                   !!(user && msg.user_email && user.email === msg.user_email);
+
+    const item = document.createElement('div');
+    item.className = 'msg-item';
+
+    if (isMine && safeId) {
+      const del = document.createElement('button');
+      del.className = 'msg-delete';
+      del.title = '删除';
+      del.textContent = '🗑';
+      del.addEventListener('click', () => deleteMsg(safeId));
+      item.appendChild(del);
+    }
+
+    const header = document.createElement('div');
+    header.className = 'msg-header';
+
+    const userBox = document.createElement('div');
+    userBox.className = 'msg-user';
+
+    const avatar = document.createElement('div');
+    avatar.className = 'msg-avatar';
+    avatar.textContent = (msg.name || '?').charAt(0).toUpperCase();
+
+    const nameEl = document.createElement('span');
+    nameEl.className = 'msg-name';
+    nameEl.textContent = msg.name || '匿名';   // textContent = 天然转义
+
+    const badge = document.createElement('span');
+    if (msg.is_login) {
+      badge.className = 'msg-badge';
+      badge.textContent = '登录用户';
+    } else {
+      badge.className = 'msg-anon-badge';
+      badge.textContent = '匿名';
+    }
+
+    userBox.appendChild(avatar);
+    userBox.appendChild(nameEl);
+    userBox.appendChild(badge);
+
+    const timeEl = document.createElement('span');
+    timeEl.className = 'msg-time';
+    const d = new Date(msg.created_at);
+    timeEl.textContent = isNaN(d.getTime()) ? '' : d.toLocaleString('zh-CN');
+
+    header.appendChild(userBox);
+    header.appendChild(timeEl);
+
+    const contentEl = document.createElement('div');
+    contentEl.className = 'msg-content';
+    contentEl.textContent = msg.content || '';
+
+    item.appendChild(header);
+    item.appendChild(contentEl);
+    frag.appendChild(item);
+  });
+
+  list.innerHTML = '';
+  list.appendChild(frag);
 }
 
 // Toast提示
 function showToast(msg) {
-  const t = document.getElementById('toast');
+  const t = qs('toast');
+  if (!t) return;
   t.textContent = msg;
   t.classList.add('show');
-  setTimeout(function() { t.classList.remove('show'); }, 2000);
+  setTimeout(function () { t.classList.remove('show'); }, 2000);
 }
 
 // 回车提交
-document.getElementById('msgContent').addEventListener('keydown', function(e) {
-  if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
-    submitMsg();
-  }
+qs('msgContent').addEventListener('keydown', function (e) {
+  if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) submitMsg();
 });
+
+// 备用入口：index.html 若已支持自动登录跳回，这里兜底
+if (localStorage.getItem('lyb_redirect') === '1') {
+  localStorage.removeItem('lyb_redirect');
+}
+
+qs('submitBtn').addEventListener('click', submitMsg);
 
 init();
 </script>

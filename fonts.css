@@ -1,0 +1,6 @@
+/* 统一字体方案：只用系统自带字体，避免加载 13MB 中文字体导致首屏卡顿 */
+:root{
+  --font-cn: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif;
+  --font-ui: system-ui, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+body{font-family:var(--font-cn)}

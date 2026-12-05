@@ -1,0 +1,184 @@
+/* ============================================================
+ * edge-compat.css —— Edge 内核渲染兼容
+ * 放在其他样式表之后加载，全部用低优先级选择器，不改原设计。
+ * ============================================================ */
+
+/* ------------------------------------------------------------
+ * 1. Edge 不支持 backdrop-filter 时（旧内核 / 某些集成显卡驱动）
+ *    把毛玻璃退化为实色，避免"整块变透明、文字看不清"
+ * ------------------------------------------------------------ */
+html.ec-no-bdf .stat-card,
+html.ec-no-bdf .video-card,
+html.ec-no-bdf .reward-card,
+html.ec-no-bdf .group-card,
+html.ec-no-bdf .ad-banner,
+html.ec-no-bdf .footer-content,
+html.ec-no-bdf .download-modal,
+html.ec-no-bdf .hero-info-card,
+html.ec-no-bdf .profile-card,
+html.ec-no-bdf .glass-card,
+html.ec-no-bdf .top-nav,
+html.ec-no-bdf .page-wrapper {
+  background: rgba(255, 255, 255, 0.9) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* ------------------------------------------------------------
+ * 2. Edge 的 flex 老 bug：min-width 默认 auto 会让内容撑破容器
+ *    （导航栏长文字、卡片里的长链接最容易触发横向滚动条）
+ * ------------------------------------------------------------ */
+.top-nav ul,
+.nav-menu,
+.nav-links,
+.video-grid,
+.download-list,
+.msg-list {
+  min-width: 0;
+}
+
+.nav-menu li,
+.nav-links li {
+  min-width: 0;
+  flex-shrink: 0;
+}
+
+/* ------------------------------------------------------------
+ * 3. 长文本强制换行：Edge 对 CJK + URL 混排的换行策略和 Chrome 略有差异
+ * ------------------------------------------------------------ */
+.msg-content,
+.msg-name,
+.download-desc,
+.download-option-desc,
+.dl-btn-desc,
+.video-title,
+.video-title-new,
+.profile-bio {
+  overflow-wrap: break-word;
+  word-break: break-word;
+  -webkit-hyphens: auto;
+}
+
+/* ------------------------------------------------------------
+ * 4. 滚动容器：Edge 在 Windows 上默认显示滚动条，会挤压内边距
+ * ------------------------------------------------------------ */
+.msg-list,
+.timeline {
+  scrollbar-width: thin;
+  -ms-overflow-style: -ms-autohiding-scrollbar;
+}
+.msg-list::-webkit-scrollbar,
+.timeline::-webkit-scrollbar {
+  width: 6px;
+}
+.msg-list::-webkit-scrollbar-thumb,
+.timeline::-webkit-scrollbar-thumb {
+  background: rgba(255, 107, 157, 0.35);
+  border-radius: 3px;
+}
+
+/* ------------------------------------------------------------
+ * 5. 移动端 100vh 抖动修正（--ec-vh 由 edge-compat.js 写入）
+ * ------------------------------------------------------------ */
+@supports (height: 100dvh) {
+  html {
+    /* Edge 108+ 支持 dvh，优先用它，地址栏收起时不跳 */
+  }
+}
+
+/* ------------------------------------------------------------
+ * 6. 表单控件：Edge 会套用自己的外观，统一掉
+ * ------------------------------------------------------------ */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+textarea,
+select {
+  -webkit-appearance: none;
+  appearance: none;
+  border-radius: 12px;
+}
+
+input[type="search"]::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* ------------------------------------------------------------
+ * 7. 触屏设备：去掉 hover 相关的位移，防止"点完卡住"
+ * ------------------------------------------------------------ */
+html.ec-touch .video-card:hover,
+html.ec-touch .glass-card:hover,
+html.ec-touch .video-card-new:hover {
+  transform: none;
+}
+
+/* ------------------------------------------------------------
+ * 8. 省电模式（Edge efficiency mode）：停掉非必要动效
+ * ------------------------------------------------------------ */
+html.ec-savedata .intro-overlay,
+html.ec-savedata .liquid-orb,
+html.ec-savedata .intro-glow {
+  animation: none !important;
+}
+
+/* ------------------------------------------------------------
+ * 9. 打印 / PDF 导出：毛玻璃和固定定位在 Edge 打印时会错位
+ * ------------------------------------------------------------ */
+@media print {
+  .top-nav,
+  .back-to-top,
+  .theme-toggle,
+  .wallpaper-switcher,
+  .fps-counter,
+  #particleCanvas,
+  #sakuraCanvas,
+  #starTrailCanvas {
+    display: none !important;
+  }
+  .page-wrapper,
+  .stat-card,
+  .video-card {
+    backdrop-filter: none !important;
+    box-shadow: none !important;
+    background: #fff !important;
+  }
+}
+
+/* ------------------------------------------------------------
+ * 10. 高对比度模式（Edge + Windows 辅助功能）
+ * ------------------------------------------------------------ */
+@media (forced-colors: active) {
+  .stat-card,
+  .video-card,
+  .glass-card,
+  .profile-card {
+    border: 1px solid CanvasText !important;
+  }
+  .btn,
+  .download-btn,
+  .submit-btn {
+    forced-color-adjust: none;
+  }
+}
+
+/* ------------------------------------------------------------
+ * 11. 横向溢出兜底
+ *     Edge 在 Windows 上滚动条占宽（不同版本 15~17px 不等），
+ *     inset:0 的伪元素配合 100% 宽度会多出 1px 的横向滚动条。
+ *     这里统一收口，避免出现"整页左右晃一下"。
+ * ------------------------------------------------------------ */
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* 伪元素铺满时不要撑出滚动条 */
+.reward-container::before,
+.reward-container::after,
+.page-wrapper::before,
+.page-wrapper::after,
+body::before {
+  box-sizing: border-box;
+}

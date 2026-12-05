@@ -2,8 +2,25 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="color-scheme" content="light dark">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>死神VS火影 · 佩恩降临</title>
+<meta name="description" content="剑修哥自制网页格斗小游戏：死神 VS 火影 佩恩降临，支持人机对战与双人对战。">
+<meta name="keywords" content="剑修哥,B站UP主,我的世界,材质包,动态光影,PVP,死神VS火影 · 佩恩降临">
+<meta name="author" content="剑修哥">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://jianxiu.icu/yx.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="死神VS火影 · 佩恩降临 · 剑修哥">
+<meta property="og:description" content="剑修哥自制网页格斗小游戏：死神 VS 火影 佩恩降临，支持人机对战与双人对战。">
+<meta property="og:url" content="https://jianxiu.icu/yx.html">
+<meta property="og:image" content="https://jianxiu.icu/images/avatar.jpg">
+<meta property="og:site_name" content="剑修哥">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="死神VS火影 · 佩恩降临 · 剑修哥">
+<meta name="twitter:description" content="剑修哥自制网页格斗小游戏：死神 VS 火影 佩恩降临，支持人机对战与双人对战。">
+<meta name="twitter:image" content="https://jianxiu.icu/images/avatar.jpg">
     <style>
         *{margin:0;padding:0;box-sizing:border-box}
         body{background:#000;display:flex;justify-content:center;align-items:center;min-height:100vh;font-family:Arial,sans-serif;overflow:hidden;user-select:none}
@@ -42,11 +59,15 @@
         @keyframes winPulse{0%,100%{transform:scale(1);color:#ffcc00}50%{transform:scale(1.2);color:#ffffff}}
         .back-btn{position:fixed;top:12px;left:12px;z-index:100;background:rgba(0,0,0,0.6);border:1px solid rgba(255,255,255,0.2);color:#fff;padding:8px 16px;border-radius:8px;font-size:13px;cursor:pointer;text-decoration:none;transition:all 0.2s;backdrop-filter:blur(8px)}
         .back-btn:hover{background:rgba(255,140,66,0.8);border-color:#ff8c42}
+        .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
     </style>
-</head>
+<!-- Edge（Chromium 内核）兼容层：必须在其它脚本之前加载 -->
+<link rel="stylesheet" href="edge-compat.css">
+<script src="edge-compat.js"></script></head>
 <body>
 <a href="index.html" class="back-btn">← 返回首页</a>
 <div class="game-wrapper" id="gameWrapper">
+    <h1 class="visually-hidden">死神 VS 火影 · 佩恩降临 — 剑修哥自制网页格斗小游戏</h1>
     <div class="loading-screen" id="loadingScreen">
         <div style="font-size:28px;color:#ff8c42;font-weight:900">⚔️ 死神 VS 火影 · 佩恩 ⚔️</div>
         <div class="progress-bar-container"><div class="progress-fill" id="progressFill"></div></div>
@@ -79,7 +100,7 @@
     </div>
     <div class="info-panel">
         <span><span style="color:#ff7043">P1</span> <span class="key-badge">A/D</span>移 <span class="key-badge">W</span>跳 <span class="key-badge">S</span>防 <span class="key-badge">J</span>攻 <span class="key-badge">U</span>远 <span class="key-badge">I</span>大 <span class="key-badge">O</span>通灵 <span class="key-badge">K</span>瞬</span>
-        <span id="p2Info"><span style="color:#ffc107">P2</span> 按模式不同</span>
+        <span id="p2Info"><span style="color:#ffc107">P2</span> <span class="key-badge">←/→</span>移 <span class="key-badge">↑</span>跳 <span class="key-badge">↓</span>防 <span class="key-badge">1</span>攻 <span class="key-badge">2</span>远 <span class="key-badge">3</span>大 <span class="key-badge">K</span>瞬 · 人机模式由 AI 接管</span>
     </div>
 </div>
 
